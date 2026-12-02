@@ -1,7 +1,7 @@
 {
   "generated": "2026-03-26T18:29:55.015Z",
   "gsc_range": "2025-12-26 to 2026-03-26",
-  "total": 177,
+  "total": 178,
   "with_gsc": 27,
   "with_issues": 31,
   "pages": [
@@ -4583,6 +4583,31 @@
         "intent": "reference",
         "hook": "build",
         "priority": "high"
+      }
+    },
+    {
+      "url": "https://ailearnings.in/blog/granite-docling-pdf-to-markdown/",
+      "slug": "granite-docling-pdf-to-markdown",
+      "type": "blog",
+      "source_file": "source/blog/posts/granite-docling-pdf-to-markdown.md",
+      "title": "Granite Docling V2: Convert PDFs to Markdown for RAG (2026)",
+      "title_length": 59,
+      "description": "Run IBM Granite Docling V2 to turn PDF pages into clean Markdown for RAG. Covers DocLang, setup with Transformers, vLLM serving and common mistakes.",
+      "desc_length": 148,
+      "keywords": "granite docling, granite docling v2, pdf to markdown for rag, convert pdf to markdown python, doclang format, document parsing vision language model, pdf table extraction llm, docling tutorial",
+      "date": "2026-12-02",
+      "level": "intermediate",
+      "impressions": 0,
+      "clicks": 0,
+      "ctr_pct": 0,
+      "position": 0,
+      "top_queries": [],
+      "issues": [],
+      "notes": "agent draft 2026-12-02",
+      "seo": {
+        "intent": "tutorial",
+        "hook": "build",
+        "priority": "medium"
       }
     }
   ]
