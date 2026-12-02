@@ -269,7 +269,7 @@
               <span>Published <time datetime="2026-12-02">December 2, 2026</time></span>
               
               <span class="sep">·</span>
-              <span>11 min read</span>
+              <span>12 min read</span>
             </div>
           </div>
         </div>
@@ -286,11 +286,11 @@
 <ul>
 <li><strong>Two open models.</strong> <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b"><code>ibm-granite/granite-docling-v2-2b</code></a> and <a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m"><code>ibm-granite/granite-docling-v2-500m</code></a>, both Apache 2.0. The 2B card lists 2.2B parameters (2.68B including the multi-token-prediction heads). The 500M card lists 0.54B (0.58B with those heads).</li>
 <li><strong>New output format.</strong> The models write <strong>DocLang</strong>, which the cards describe as the successor to DocTags, the format used by the earlier <code>granite-docling-258M</code>. Every element carries a type, a bounding box and its content. Tables keep their merged cells, formulas come out as LaTeX, and picture captions are kept.</li>
-<li><strong>Large accuracy jump.</strong> The blog reports edit distance falling from 23.3% for the 258M model to 4.2% for the 2B and 6.0% for the 500M.</li>
+<li><strong>Large accuracy jump.</strong> The model cards report edit distance falling from 23.3% for the 258M model to 4.2% for the 2B and 6.0% for the 500M.</li>
 <li><strong>Better beyond English.</strong> The cards report much stronger results on Chinese, Japanese, Korean, Hindi, Russian and Arabic, and on mixed Chinese and English pages. The blog also reports better handwriting recognition, though printed text is still more accurate.</li>
 <li><strong>Targeted prompts.</strong> You can ask for only the tables, only the formulas, or text with layout.</li>
 </ul>
-<p>IBM also mentions &quot;Flash&quot; variants, but those ship only in IBM watsonx editions of Docling, not as open weights.</p>
+<p>IBM also mentions &quot;Flash&quot; variants. They are available in the IBM watsonx editions of Docling and are not published on the Hugging Face Hub.</p>
 <h3>Benchmarks reported by IBM</h3>
 <p>The model cards score each model as Content 1 − NED (higher is better). The cards warn that these numbers are <strong>not comparable with public leaderboards</strong>: IBM converted the ground truth to DocLang and revised it by hand, and some of the benchmarks are internal.</p>
 <table>
@@ -467,7 +467,23 @@ model = AutoModelForImageTextToText.from_pretrained(
     source = Path(sys.argv[<span class="hljs-number">1</span>])
     target = source.with_suffix(<span class="hljs-string">&quot;.md&quot;</span>)
     target.write_text(convert_pdf(source), encoding=<span class="hljs-string">&quot;utf-8&quot;</span>)
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Wrote <span class="hljs-subst">{target}</span>&quot;</span>)</code></pre></div><p>Run it with <code>python convert.py report.pdf</code>. To use the faster model, change <code>MODEL_ID</code> to <code>ibm-granite/granite-docling-v2-500m</code>.</p>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Wrote <span class="hljs-subst">{target}</span>&quot;</span>)</code></pre></div><p>Run it with <code>python convert.py report.pdf</code>.</p>
+<h3>Using the 500M model</h3>
+<p>The 500M model is not a drop-in swap. Its card adds a density-router step: the router scores each page from its vision features and decides whether to read it at 64 tokens per tile or re-encode it at 256 for dense pages. If you only change <code>MODEL_ID</code>, every page is read at the default route and dense pages lose detail.</p>
+<p>Set <code>MODEL_ID = &quot;ibm-granite/granite-docling-v2-500m&quot;</code> and replace the <code>inputs = processor.apply_chat_template(...)</code> block in <code>page_to_doclang</code> with this, following the 500M card:</p>
+<div class="code-viewer"><div class="code-viewer-header"><span class="code-viewer-dot" style="background:#3b82f6"></span><span class="code-viewer-lang">Python</span><button class="code-copy-btn" onclick="(function(b){var p=b.closest('.code-viewer').querySelector('code');navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Copy';b.classList.remove('copied');},2000);});})(this)">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">prepare_inputs</span>(<span class="hljs-params">messages, fine_route=<span class="hljs-literal">False</span></span>):
+    <span class="hljs-keyword">return</span> processor.apply_chat_template(
+        messages,
+        add_generation_prompt=<span class="hljs-literal">True</span>,
+        tokenize=<span class="hljs-literal">True</span>,
+        return_dict=<span class="hljs-literal">True</span>,
+        return_tensors=<span class="hljs-string">&quot;pt&quot;</span>,
+        processor_kwargs={<span class="hljs-string">&quot;fine_route&quot;</span>: fine_route},
+    ).to(model.device, dtype=torch.bfloat16)
+
+inputs = prepare_inputs(messages)
+<span class="hljs-keyword">if</span> model.model.predict_fine_route(inputs[<span class="hljs-string">&quot;pixel_values&quot;</span>], inputs[<span class="hljs-string">&quot;pixel_attention_mask&quot;</span>])[<span class="hljs-number">0</span>]:
+    inputs = prepare_inputs(messages, fine_route=<span class="hljs-literal">True</span>)</code></pre></div><p>Generation and decoding stay the same. The card notes that the routing decision costs one pass of the vision encoder, and that for batched generation you should group pages by route.</p>
 <p>A few points about the code:</p>
 <ul>
 <li><strong><code>skip_special_tokens=False</code> is required.</strong> The card marks this as important: DocLang tags and location tokens are special tokens, so the default decoding strips out the structure you want.</li>
@@ -476,20 +492,49 @@ model = AutoModelForImageTextToText.from_pretrained(
 <li><strong>Page markers are kept.</strong> The <code>&lt;!-- page N --&gt;</code> comments let you attach page numbers to chunks later, which you need for citations.</li>
 </ul>
 <h3>Chunk on headings</h3>
-<p>Once you have Markdown, split on headings so each chunk is one coherent section, then fall back to size-based splitting for long sections. This plain-Python version has no extra dependencies:</p>
+<p>Once you have Markdown, split on headings so each chunk is one coherent section, then fall back to size-based splitting for long sections. This plain-Python version has no extra dependencies, and it keeps every table in one chunk, even when the table is longer than <code>max_chars</code>:</p>
 <div class="code-viewer"><div class="code-viewer-header"><span class="code-viewer-dot" style="background:#3b82f6"></span><span class="code-viewer-lang">Python</span><button class="code-copy-btn" onclick="(function(b){var p=b.closest('.code-viewer').querySelector('code');navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Copy';b.classList.remove('copied');},2000);});})(this)">Copy</button></div><pre><code class="hljs language-python"><span class="hljs-keyword">import</span> re
 
 
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_blocks</span>(<span class="hljs-params">lines: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    blocks, current, in_table = [], [], <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> lines:
+        is_table = line.lstrip().startswith(<span class="hljs-string">&quot;|&quot;</span>)
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> line.strip() <span class="hljs-keyword">or</span> (current <span class="hljs-keyword">and</span> is_table != in_table):
+            <span class="hljs-keyword">if</span> current:
+                blocks.append(<span class="hljs-string">&quot;\n&quot;</span>.join(current))
+            current = []
+        <span class="hljs-keyword">if</span> line.strip():
+            current.append(line)
+            in_table = is_table
+    <span class="hljs-keyword">if</span> current:
+        blocks.append(<span class="hljs-string">&quot;\n&quot;</span>.join(current))
+    <span class="hljs-keyword">return</span> blocks
+
+
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">split_by_headings</span>(<span class="hljs-params">markdown: <span class="hljs-built_in">str</span>, max_chars: <span class="hljs-built_in">int</span> = <span class="hljs-number">2000</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">dict</span>]:
-    chunks, page, heading, buffer = [], <span class="hljs-literal">None</span>, <span class="hljs-string">&quot;&quot;</span>, []
+    chunks, page, heading, lines = [], <span class="hljs-literal">None</span>, <span class="hljs-string">&quot;&quot;</span>, []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">emit</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span></span>):
+        <span class="hljs-keyword">if</span> text.strip():
+            chunks.append({<span class="hljs-string">&quot;page&quot;</span>: page, <span class="hljs-string">&quot;heading&quot;</span>: heading, <span class="hljs-string">&quot;text&quot;</span>: text.strip()})
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">flush</span>():
-        text = <span class="hljs-string">&quot;\n&quot;</span>.join(buffer).strip()
-        <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(text), max_chars):
-            piece = text[start:start + max_chars]
-            <span class="hljs-keyword">if</span> piece:
-                chunks.append({<span class="hljs-string">&quot;page&quot;</span>: page, <span class="hljs-string">&quot;heading&quot;</span>: heading, <span class="hljs-string">&quot;text&quot;</span>: piece})
-        buffer.clear()
+        current = <span class="hljs-string">&quot;&quot;</span>
+        <span class="hljs-keyword">for</span> block <span class="hljs-keyword">in</span> to_blocks(lines):
+            <span class="hljs-keyword">if</span> current <span class="hljs-keyword">and</span> <span class="hljs-built_in">len</span>(current) + <span class="hljs-built_in">len</span>(block) + <span class="hljs-number">2</span> &gt; max_chars:
+                emit(current)
+                current = <span class="hljs-string">&quot;&quot;</span>
+            <span class="hljs-keyword">if</span> block.lstrip().startswith(<span class="hljs-string">&quot;|&quot;</span>) <span class="hljs-keyword">or</span> <span class="hljs-built_in">len</span>(block) &lt;= max_chars:
+                current = <span class="hljs-string">f&quot;<span class="hljs-subst">{current}</span>\n\n<span class="hljs-subst">{block}</span>&quot;</span> <span class="hljs-keyword">if</span> current <span class="hljs-keyword">else</span> block
+            <span class="hljs-keyword">else</span>:
+                emit(current)
+                pieces = [block[i:i + max_chars] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(block), max_chars)]
+                <span class="hljs-keyword">for</span> piece <span class="hljs-keyword">in</span> pieces[:-<span class="hljs-number">1</span>]:
+                    emit(piece)
+                current = pieces[-<span class="hljs-number">1</span>]
+        emit(current)
+        lines.clear()
 
     <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> markdown.splitlines():
         page_marker = re.<span class="hljs-keyword">match</span>(<span class="hljs-string">r&quot;&lt;!-- page (\d+) --&gt;&quot;</span>, line)
@@ -499,11 +544,11 @@ model = AutoModelForImageTextToText.from_pretrained(
         <span class="hljs-keyword">elif</span> line.startswith(<span class="hljs-string">&quot;#&quot;</span>):
             flush()
             heading = line.lstrip(<span class="hljs-string">&quot;#&quot;</span>).strip()
-            buffer.append(line)
+            lines.extend([line, <span class="hljs-string">&quot;&quot;</span>])
         <span class="hljs-keyword">else</span>:
-            buffer.append(line)
+            lines.append(line)
     flush()
-    <span class="hljs-keyword">return</span> chunks</code></pre></div><p>The fixed-size fallback here is deliberately simple. For overlap, semantic splitting and how to choose a chunk size, see <a href="/blog/document-chunking-strategies/">document chunking strategies for RAG</a>. One rule applies whatever splitter you use: <strong>never split inside a Markdown table</strong>. A table cut in half loses its header row, and the second half becomes numbers without meaning.</p>
+    <span class="hljs-keyword">return</span> chunks</code></pre></div><p>Paragraphs are grouped up to <code>max_chars</code>, and only a single paragraph longer than that is cut by size. Tables are never cut. The fallback is deliberately simple. For overlap, semantic splitting and how to choose a chunk size, see <a href="/blog/document-chunking-strategies/">document chunking strategies for RAG</a>. One rule applies whatever splitter you use: <strong>never split inside a Markdown table</strong>. A table cut in half loses its header row, and the second half becomes numbers without meaning.</p>
 <h3>Serving at scale with vLLM</h3>
 <p>For batch jobs, the card shows serving the model with vLLM and its multi-token-prediction heads for speculative decoding:</p>
 <div class="code-viewer"><div class="code-viewer-header"><span class="code-viewer-dot" style="background:#10b981"></span><span class="code-viewer-lang">Bash</span><button class="code-copy-btn" onclick="(function(b){var p=b.closest('.code-viewer').querySelector('code');navigator.clipboard.writeText(p.innerText).then(function(){b.textContent='Copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Copy';b.classList.remove('copied');},2000);});})(this)">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Per the model card, this needs a vLLM nightly build with transformers==5.23.0</span>
@@ -535,11 +580,11 @@ vllm serve ibm-granite/granite-docling-v2-2b \
 <h3>What is DocLang?</h3>
 <p>DocLang is the markup format the V2 models write. The model cards describe it as the successor to DocTags. It keeps tables (including merged cells), LaTeX formulas, captions and bounding boxes, and the <code>docling-core</code> library converts it to Markdown, HTML or JSON.</p>
 <h3>Should I use the 2B or the 500M model?</h3>
-<p>Start with the 500M. It is faster than both the 2B and the old 258M model, and it scores close to the 2B on most of IBM benchmarks. Use the 2B where the gap shows up, which IBM numbers suggest is most likely on multilingual and real-world scanned documents.</p>
+<p>Start with the 500M. It is faster than both the 2B and the old 258M model, and it scores close to the 2B on most of IBM&#39;s benchmarks. Use the 2B where the gap shows up, which IBM&#39;s numbers suggest is most likely on multilingual and real-world scanned documents.</p>
 <h3>Do I need a GPU?</h3>
 <p>The Transformers example in the model card targets a CUDA GPU in bfloat16, and the card does not give a minimum VRAM figure. On Apple Silicon, the MLX route is documented at about 6 GB for bfloat16 and about 4 GB for an 8-bit copy.</p>
 <h3>How is this different from the docling Python library?</h3>
-<p>Docling is IBM open-source document conversion project, and <code>docling-core</code> is its data model and export layer. Granite Docling V2 is a model. The model cards show the model with Transformers, vLLM and MLX, plus <code>docling-core</code> for export. They do not document using V2 through the <code>docling</code> package converter, so check the <a href="https://github.com/docling-project/docling">Docling repository</a> for current support.</p>
+<p>Docling is IBM&#39;s open-source document conversion project, and <code>docling-core</code> is its data model and export layer. Granite Docling V2 is a model. The model cards show the model with Transformers, vLLM and MLX, plus <code>docling-core</code> for export. They do not document using V2 through the <code>docling</code> package converter, so check the <a href="https://github.com/docling-project/docling">Docling repository</a> for current support.</p>
 <h3>Can it handle scanned documents and handwriting?</h3>
 <p>It reads page images, so scans work the same way as rendered PDFs. IBM reports much better handwriting recognition than the 258M model but says printed text remains more accurate. Test it on samples of your own handwritten content.</p>
 <h3>Is the output ready to embed directly?</h3>

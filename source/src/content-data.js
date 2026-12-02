@@ -678,7 +678,7 @@ const BLOG_POSTS = [
     "description": "Run IBM Granite Docling V2 to turn PDF pages into clean Markdown for RAG. Covers DocLang, setup with Transformers, vLLM serving and common mistakes.",
     "date": "2026-12-02",
     "date_display": "December 2, 2026",
-    "mins": 11
+    "mins": 12
   },
   {
     "slug": "huggingface-training",

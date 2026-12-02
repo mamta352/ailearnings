@@ -29,11 +29,11 @@ According to the [Hugging Face announcement](https://huggingface.co/blog/ibm-gra
 
 - **Two open models.** [`ibm-granite/granite-docling-v2-2b`](https://huggingface.co/ibm-granite/granite-docling-v2-2b) and [`ibm-granite/granite-docling-v2-500m`](https://huggingface.co/ibm-granite/granite-docling-v2-500m), both Apache 2.0. The 2B card lists 2.2B parameters (2.68B including the multi-token-prediction heads). The 500M card lists 0.54B (0.58B with those heads).
 - **New output format.** The models write **DocLang**, which the cards describe as the successor to DocTags, the format used by the earlier `granite-docling-258M`. Every element carries a type, a bounding box and its content. Tables keep their merged cells, formulas come out as LaTeX, and picture captions are kept.
-- **Large accuracy jump.** The blog reports edit distance falling from 23.3% for the 258M model to 4.2% for the 2B and 6.0% for the 500M.
+- **Large accuracy jump.** The model cards report edit distance falling from 23.3% for the 258M model to 4.2% for the 2B and 6.0% for the 500M.
 - **Better beyond English.** The cards report much stronger results on Chinese, Japanese, Korean, Hindi, Russian and Arabic, and on mixed Chinese and English pages. The blog also reports better handwriting recognition, though printed text is still more accurate.
 - **Targeted prompts.** You can ask for only the tables, only the formulas, or text with layout.
 
-IBM also mentions "Flash" variants, but those ship only in IBM watsonx editions of Docling, not as open weights.
+IBM also mentions "Flash" variants. They are available in the IBM watsonx editions of Docling and are not published on the Hugging Face Hub.
 
 ### Benchmarks reported by IBM
 
@@ -184,7 +184,31 @@ if __name__ == "__main__":
     print(f"Wrote {target}")
 ```
 
-Run it with `python convert.py report.pdf`. To use the faster model, change `MODEL_ID` to `ibm-granite/granite-docling-v2-500m`.
+Run it with `python convert.py report.pdf`.
+
+### Using the 500M model
+
+The 500M model is not a drop-in swap. Its card adds a density-router step: the router scores each page from its vision features and decides whether to read it at 64 tokens per tile or re-encode it at 256 for dense pages. If you only change `MODEL_ID`, every page is read at the default route and dense pages lose detail.
+
+Set `MODEL_ID = "ibm-granite/granite-docling-v2-500m"` and replace the `inputs = processor.apply_chat_template(...)` block in `page_to_doclang` with this, following the 500M card:
+
+```python
+def prepare_inputs(messages, fine_route=False):
+    return processor.apply_chat_template(
+        messages,
+        add_generation_prompt=True,
+        tokenize=True,
+        return_dict=True,
+        return_tensors="pt",
+        processor_kwargs={"fine_route": fine_route},
+    ).to(model.device, dtype=torch.bfloat16)
+
+inputs = prepare_inputs(messages)
+if model.model.predict_fine_route(inputs["pixel_values"], inputs["pixel_attention_mask"])[0]:
+    inputs = prepare_inputs(messages, fine_route=True)
+```
+
+Generation and decoding stay the same. The card notes that the routing decision costs one pass of the vision encoder, and that for batched generation you should group pages by route.
 
 A few points about the code:
 
@@ -195,22 +219,51 @@ A few points about the code:
 
 ### Chunk on headings
 
-Once you have Markdown, split on headings so each chunk is one coherent section, then fall back to size-based splitting for long sections. This plain-Python version has no extra dependencies:
+Once you have Markdown, split on headings so each chunk is one coherent section, then fall back to size-based splitting for long sections. This plain-Python version has no extra dependencies, and it keeps every table in one chunk, even when the table is longer than `max_chars`:
 
 ```python
 import re
 
 
+def to_blocks(lines: list[str]) -> list[str]:
+    blocks, current, in_table = [], [], False
+    for line in lines:
+        is_table = line.lstrip().startswith("|")
+        if not line.strip() or (current and is_table != in_table):
+            if current:
+                blocks.append("\n".join(current))
+            current = []
+        if line.strip():
+            current.append(line)
+            in_table = is_table
+    if current:
+        blocks.append("\n".join(current))
+    return blocks
+
+
 def split_by_headings(markdown: str, max_chars: int = 2000) -> list[dict]:
-    chunks, page, heading, buffer = [], None, "", []
+    chunks, page, heading, lines = [], None, "", []
+
+    def emit(text: str):
+        if text.strip():
+            chunks.append({"page": page, "heading": heading, "text": text.strip()})
 
     def flush():
-        text = "\n".join(buffer).strip()
-        for start in range(0, len(text), max_chars):
-            piece = text[start:start + max_chars]
-            if piece:
-                chunks.append({"page": page, "heading": heading, "text": piece})
-        buffer.clear()
+        current = ""
+        for block in to_blocks(lines):
+            if current and len(current) + len(block) + 2 > max_chars:
+                emit(current)
+                current = ""
+            if block.lstrip().startswith("|") or len(block) <= max_chars:
+                current = f"{current}\n\n{block}" if current else block
+            else:
+                emit(current)
+                pieces = [block[i:i + max_chars] for i in range(0, len(block), max_chars)]
+                for piece in pieces[:-1]:
+                    emit(piece)
+                current = pieces[-1]
+        emit(current)
+        lines.clear()
 
     for line in markdown.splitlines():
         page_marker = re.match(r"<!-- page (\d+) -->", line)
@@ -220,14 +273,14 @@ def split_by_headings(markdown: str, max_chars: int = 2000) -> list[dict]:
         elif line.startswith("#"):
             flush()
             heading = line.lstrip("#").strip()
-            buffer.append(line)
+            lines.extend([line, ""])
         else:
-            buffer.append(line)
+            lines.append(line)
     flush()
     return chunks
 ```
 
-The fixed-size fallback here is deliberately simple. For overlap, semantic splitting and how to choose a chunk size, see [document chunking strategies for RAG](/blog/document-chunking-strategies/). One rule applies whatever splitter you use: **never split inside a Markdown table**. A table cut in half loses its header row, and the second half becomes numbers without meaning.
+Paragraphs are grouped up to `max_chars`, and only a single paragraph longer than that is cut by size. Tables are never cut. The fallback is deliberately simple. For overlap, semantic splitting and how to choose a chunk size, see [document chunking strategies for RAG](/blog/document-chunking-strategies/). One rule applies whatever splitter you use: **never split inside a Markdown table**. A table cut in half loses its header row, and the second half becomes numbers without meaning.
 
 ### Serving at scale with vLLM
 
@@ -283,7 +336,7 @@ DocLang is the markup format the V2 models write. The model cards describe it as
 
 ### Should I use the 2B or the 500M model?
 
-Start with the 500M. It is faster than both the 2B and the old 258M model, and it scores close to the 2B on most of IBM benchmarks. Use the 2B where the gap shows up, which IBM numbers suggest is most likely on multilingual and real-world scanned documents.
+Start with the 500M. It is faster than both the 2B and the old 258M model, and it scores close to the 2B on most of IBM's benchmarks. Use the 2B where the gap shows up, which IBM's numbers suggest is most likely on multilingual and real-world scanned documents.
 
 ### Do I need a GPU?
 
@@ -291,7 +344,7 @@ The Transformers example in the model card targets a CUDA GPU in bfloat16, and t
 
 ### How is this different from the docling Python library?
 
-Docling is IBM open-source document conversion project, and `docling-core` is its data model and export layer. Granite Docling V2 is a model. The model cards show the model with Transformers, vLLM and MLX, plus `docling-core` for export. They do not document using V2 through the `docling` package converter, so check the [Docling repository](https://github.com/docling-project/docling) for current support.
+Docling is IBM's open-source document conversion project, and `docling-core` is its data model and export layer. Granite Docling V2 is a model. The model cards show the model with Transformers, vLLM and MLX, plus `docling-core` for export. They do not document using V2 through the `docling` package converter, so check the [Docling repository](https://github.com/docling-project/docling) for current support.
 
 ### Can it handle scanned documents and handwriting?
 
