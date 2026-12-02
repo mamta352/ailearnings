@@ -4,6 +4,7 @@ description: "OpenAI docs confusing? Build a working app in 10 minutes — chat,
 date: "2026-03-15"
 updatedAt: "2026-03-15"
 slug: "openai-api-tutorial"
+canonical: "https://ailearnings.in/openai-api-tutorial/"
 keywords: ["openai api tutorial", "openai api python", "gpt-4o api tutorial", "openai sdk 2026"]
 author: "Mamta Chauhan"
 authorTitle: "Content Creator and AI Enthusiast"

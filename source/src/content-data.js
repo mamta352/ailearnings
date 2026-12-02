@@ -2,24 +2,24 @@
 const BLOG_POSTS = [
   {
     "slug": "prompt-engineering-techniques",
-    "title": "Prompt Engineering: 17 Techniques That Fix Bad LLM Output (2026)",
-    "description": "LLM outputs still vague after tweaking temperature? These 17 techniques — CoT, few-shot, RAG prompting.",
+    "title": "17 Prompt Engineering Techniques with Examples (2026)",
+    "description": "17 prompt engineering techniques with before-and-after examples: chain-of-thought, few-shot, structured output and self-critique. Includes Python code.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
     "mins": 10
   },
   {
     "slug": "rag-evaluation",
-    "title": "RAG Evaluation: Stop Hallucinations Before Production (2026)",
-    "description": "RAG pipeline shipping wrong answers? RAGAS catches them — faithfulness, relevancy, context precision and recall measured with copy-paste Python code. Includes CI/CD integration.",
+    "title": "RAG Evaluation with RAGAS: Metrics and Python Code (2026)",
+    "description": "How to evaluate a RAG pipeline: faithfulness, answer relevancy, context precision and recall explained, with a step-by-step RAGAS tutorial in Python.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
     "mins": 11
   },
   {
     "slug": "open-source-llms-guide",
-    "title": "Open Source LLMs: Pick the GGUF Model for Your GPU (2026)",
-    "description": "Downloaded the wrong GGUF and it crashed your RAM? Compare Llama 3.2, Phi-4, and Mistral by size, benchmark, and hardware fit — before you pull.",
+    "title": "Best Open Source LLMs for Your GPU and RAM (2026)",
+    "description": "Which open source LLM fits your hardware? Compare models by size, quantization, benchmark scores and VRAM needs before you download a GGUF file.",
     "date": "2026-03-10",
     "date_display": "March 10, 2026",
     "mins": 6
@@ -34,16 +34,16 @@ const BLOG_POSTS = [
   },
   {
     "slug": "multi-document-rag",
-    "title": "Multi-Document RAG: RetrievalQA Breaks on 100+ Docs (2026)",
-    "description": "Single flat vector store fails at scale — wrong doc surfaces, versions clash, comparisons hallucinate. Fix it with routing, namespaces, RRF, and parent-child retrieval. Full LCEL code.",
+    "title": "Multi-Document RAG: Query Many PDFs Accurately (2026)",
+    "description": "Build RAG over hundreds of documents without mixing up sources: metadata filtering, query routing and result fusion with LangChain LCEL code.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
     "mins": 10
   },
   {
     "slug": "openai-api-complete-guide",
-    "title": "OpenAI API: Chat, Embeddings & Streaming Without Errors (2026)",
-    "description": "OpenAI SDK throwing errors after v1.0? Chat completions, embeddings, and streaming with the current API — copy-paste code that actually runs today.",
+    "title": "OpenAI Python SDK: Chat, Embeddings and Streaming (2026)",
+    "description": "Reference guide to the current OpenAI Python SDK: chat completions, embeddings, streaming, retries and error handling, with copy-paste examples.",
     "date": "2026-03-10",
     "date_display": "March 10, 2026",
     "mins": 7

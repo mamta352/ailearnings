@@ -15,12 +15,14 @@ npm run build:inline       # Inline CSS only (skips JS/CSS recompile)
 npm run dev                # Watch mode: rebuild + deploy on file changes (500ms debounce)
 ```
 
+**Tailwind version hazard:** `node_modules` has both `tailwindcss@3` and `@tailwindcss/cli@4`; the `tailwindcss` binary resolves to v4, so `npm run build` (and `build:css`) emits v4 CSS while the committed `dist/app.css` is v3. Unless you are deliberately migrating, run `npm run build:js && npm run build:inline` instead of `npm run build`.
+
 **Regenerate static HTML after any content or component change:**
 ```bash
-node scripts/generate-static.js   # Landing pages (app.jsx components) → docs/[slug]/index.html
-npm run generate:blog              # Blog posts (markdown) → docs/blog/[slug]/index.html
-npm run generate:projects          # Project posts → docs/projects/[slug]/index.html
-npm run generate:paths             # Path pages → docs/paths/[slug]/index.html
+node scripts/generate-static.js   # Landing pages (app.jsx components) → [slug]/index.html
+npm run generate:blog              # Blog posts (markdown) → blog/[slug]/index.html
+npm run generate:projects          # Project posts → projects/[slug]/index.html
+npm run generate:paths             # Path pages → paths/[slug]/index.html
 npm run generate:all               # Full site rebuild (slow — runs build first)
 npm run generate:content-data      # Regenerate content-data.js from markdown frontmatter only
 ```
@@ -50,14 +52,14 @@ This is the most important architectural fact. There are **two separate pipeline
 - Source: Components defined in `source/app.jsx`
 - Metadata: Title/description defined in the `PAGES` array in `source/scripts/generate-static.js`
 - Script: `node scripts/generate-static.js` — spins up a local server, visits each route with Puppeteer, saves pre-rendered HTML
-- Output: `docs/[slug]/index.html` (e.g. `docs/langchain-tutorial/`, `docs/rag-tutorial/`)
+- Output: `[slug]/index.html` (e.g. `langchain-tutorial/`, `rag-tutorial/`)
 - Examples: all landing pages like `/langchain-tutorial/`, `/ollama-local-llm-guide/`, `/ai-roadmap-for-developers/`
 
 **Pipeline 2 — Markdown → HTML** (for blog posts, projects, paths):
 - Source: Markdown files in `source/blog/posts/`, `source/blog/roadmap-guides/`, `source/projects/posts/`, `source/paths/`
 - Scripts: `generate-blog.js`, `generate-projects.js`, `generate-paths.js`
 - Uses `marked` + `highlight.js` for code highlighting; no Puppeteer
-- Output: `docs/blog/[slug]/index.html`, `docs/projects/[slug]/index.html`, `docs/paths/[slug]/index.html`
+- Output: `blog/[slug]/index.html`, `projects/[slug]/index.html`, `paths/[slug]/index.html`
 - Title/description come from markdown frontmatter (`title:`, `description:`)
 
 ### Adding a New Landing Page
@@ -74,8 +76,10 @@ Then run `node scripts/generate-static.js` to produce the HTML.
 
 1. Create `source/blog/posts/[filename].md` with frontmatter: `slug`, `title`, `description`, `date`, `level`, `time`, `stack`
 2. Run `npm run generate:content-data` (updates the blog listing)
-3. Run `npm run generate:blog` (produces `docs/blog/[slug]/index.html`)
+3. Run `npm run generate:blog` (produces `blog/[slug]/index.html`)
 4. Add an entry to `source/seo-master.json` for the new page
+
+Optional frontmatter `canonical: "https://ailearnings.in/<path>/"` (trailing slash, target page must exist) marks a post as a duplicate of another page: its canonical tag and og:url point there, structured data keeps its own URL, and `generate:sitemap` omits it. `generate:sitemap` also lists every `generate-static.js` PAGES entry that is not noindex.
 
 ### SEO Master File (`source/seo-master.json`)
 
@@ -153,4 +157,4 @@ After updating any blog post markdown: run `npm run generate:blog` from `source/
 
 ### Static Output
 
-All pre-rendered HTML lands in `docs/`. GitHub Pages serves `docs/` as the site root. The repo root `index.html` and `404.html` are the SPA shell — `docs/` contains the pre-rendered per-route files.
+All pre-rendered HTML lands at the repo root (`blog/`, `projects/`, `paths/`, `[slug]/`). `.github/workflows/deploy.yml` stages the root into `_site/`, excluding `source/`, `docs/`, root `*.md`/notes files and tooling dirs, and deploys that to GitHub Pages. `docs/` holds internal docs only and is not published.

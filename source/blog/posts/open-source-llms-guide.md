@@ -1,6 +1,6 @@
 ---
-title: "Open Source LLMs: Pick the GGUF Model for Your GPU (2026)"
-description: "Downloaded the wrong GGUF and it crashed your RAM? Compare Llama 3.2, Phi-4, and Mistral by size, benchmark, and hardware fit — before you pull."
+title: "Best Open Source LLMs for Your GPU and RAM (2026)"
+description: "Which open source LLM fits your hardware? Compare models by size, quantization, benchmark scores and VRAM needs before you download a GGUF file."
 date: "2026-03-10"
 slug: "open-source-llms-guide"
 keywords: ["open source LLMs", "run LLM locally", "Llama 3 guide", "Ollama tutorial", "Mistral guide"]

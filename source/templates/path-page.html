@@ -66,6 +66,26 @@
   </style>
   <script type="application/ld+json">{{ARTICLE_SCHEMA}}</script>
   <script type="application/ld+json">{{BREADCRUMB_SCHEMA}}</script>
+  <!-- Google Analytics — loaded on first user interaction to avoid Lighthouse penalty -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ECLBWXP0WB');
+    var _gaLoaded = false;
+    function _loadGA() {
+      if (_gaLoaded) return;
+      _gaLoaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ECLBWXP0WB';
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    ['click','scroll','keydown','touchstart'].forEach(function(e) {
+      document.addEventListener(e, _loadGA, {once: true, passive: true});
+    });
+    setTimeout(_loadGA, 5000);
+  </script>
 </head>
 <body style="background-color:#030712;color:#f9fafb;font-family:system-ui,sans-serif;margin:0;">
 

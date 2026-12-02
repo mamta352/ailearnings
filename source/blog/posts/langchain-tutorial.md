@@ -3,6 +3,7 @@ title: "LangChain Tutorial: Docs Confusing? RAG App in 20 Min (2026)"
 description: "LangChain docs confusing? Build a working RAG app in 20 minutes — chains, memory, Python code that actually works."
 date: "2026-03-13"
 slug: "langchain-tutorial"
+canonical: "https://ailearnings.in/langchain-tutorial/"
 keywords: ["LangChain tutorial", "LangChain guide", "build with LangChain", "LangChain chains", "LangChain Python"]
 author: "Mamta Chauhan"
 authorTitle: "Content Creator and AI Enthusiast"

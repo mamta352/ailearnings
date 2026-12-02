@@ -24,9 +24,34 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
+      - name: Stage public files
+        run: |
+          mkdir -p _site
+          rsync -a ./ _site/ \
+            --exclude='_site/' \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.idea/' \
+            --exclude='.claude/' \
+            --exclude='.gitignore' \
+            --exclude='source/' \
+            --exclude='docs/' \
+            --exclude='node_modules/' \
+            --exclude='/*.md' \
+            --exclude='/CODEOWNERS' \
+            --exclude='/feedback.txt' \
+            --exclude='/project.txt' \
+            --exclude='/seo.txt' \
+            --exclude='/strategy.txt'
+          test -f _site/index.html
+          test -f _site/robots.txt
+          test -f _site/dist/app.js
+          test ! -e _site/source
+          test ! -e _site/CLAUDE.md
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - uses: actions/deploy-pages@v4
         id: deployment
