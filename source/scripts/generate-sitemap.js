@@ -8,6 +8,9 @@
 
 const fs   = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
+const { frontmatterCanonical, resolveCanonical } = require('./lib/canonical');
+const { PAGES: LANDING_PAGES } = require('./generate-static');
 
 const ROOT    = path.resolve(__dirname, '../..');
 const TODAY   = new Date().toISOString().slice(0, 10);
@@ -16,6 +19,14 @@ const BASE    = 'https://ailearnings.in';
 // ── helpers ──────────────────────────────────────────────────────────────────
 function urlEntry(loc, lastmod, changefreq = 'monthly', priority = '0.8') {
   return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+}
+
+function getFileLastmod(file) {
+  const rel = path.relative(ROOT, file);
+  const dirty = execFileSync('git', ['status', '--porcelain', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim();
+  if (dirty) return TODAY;
+  const committed = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim();
+  return committed || TODAY;
 }
 
 function wrap(urls) {
@@ -40,6 +51,9 @@ const blogFiles = fs.readdirSync(blogDir).filter(f => f.endsWith('.md')).sort();
 const blogUrls = [urlEntry(`${BASE}/blog/`, TODAY, 'weekly', '0.9')];
 for (const f of blogFiles) {
   const slug    = f.replace('.md', '');
+  const selfUrl = `${BASE}/blog/${slug}/`;
+  const raw     = fs.readFileSync(path.join(blogDir, f), 'utf8');
+  if (resolveCanonical(frontmatterCanonical(raw), selfUrl, f) !== selfUrl) continue;
   const lastmod = getLastmod(path.join(blogDir, f));
   blogUrls.push(urlEntry(`${BASE}/blog/${slug}/`, lastmod));
 }
@@ -86,6 +100,17 @@ const staticPages = [
   urlEntry(`${BASE}/roadmap/`,              TODAY, 'monthly', '0.8'),
   urlEntry(`${BASE}/ai-engineering-roadmap/`, TODAY, 'monthly', '0.7'),
 ];
+const listedPages = new Set(staticPages.map(e => e.match(/<loc>([^<]+)/)[1]));
+const sitemapLocs = new Set(['sitemap-blog.xml', 'sitemap-guides.xml', 'sitemap-projects.xml']
+  .flatMap(f => [...fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/<loc>([^<]+)/g)].map(m => m[1])));
+for (const page of LANDING_PAGES) {
+  const loc = page.canonical;
+  if (listedPages.has(loc) || sitemapLocs.has(loc)) continue;
+  const html = path.join(ROOT, loc.slice(BASE.length), 'index.html');
+  if (!fs.existsSync(html) || /<meta name="robots" content="noindex/i.test(fs.readFileSync(html, 'utf8'))) continue;
+  staticPages.push(urlEntry(loc, getFileLastmod(html), 'monthly', '0.8'));
+  listedPages.add(loc);
+}
 for (const f of pathsFiles) {
   const slug    = f.replace('.md', '');
   const lastmod = getLastmod(path.join(pathsDir, f));

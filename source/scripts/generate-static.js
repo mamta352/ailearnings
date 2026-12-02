@@ -875,8 +875,8 @@ const PAGES = [
     slug:        'openai-api-tutorial',
     outDir:      'openai-api-tutorial',
     url:         'http://localhost:3131/openai-api-tutorial/',
-    title:       'OpenAI API: Docs Confusing? Build First App in 10 Min (2026)',
-    description: 'OpenAI docs confusing? Build a working app in 10 minutes — chat, streaming, Python code that actually runs.',
+    title:       'OpenAI API Tutorial: Build Your First Python App (2026)',
+    description: 'Step-by-step OpenAI API tutorial for Python: get an API key, send chat requests, stream responses and handle errors. Working code you can copy and run.',
     canonical:   'https://ailearnings.in/openai-api-tutorial/',
     ogUrl:       'https://ailearnings.in/openai-api-tutorial/',
     schema: [
@@ -933,8 +933,8 @@ const PAGES = [
     slug:        'langchain-tutorial',
     outDir:      'langchain-tutorial',
     url:         'http://localhost:3131/langchain-tutorial/',
-    title:       'LangChain Tutorial: Docs Confusing? RAG App in 20 Min (2026)',
-    description: 'LangChain docs confusing? Build a working RAG app in 20 minutes — chains, memory, Python code that actually works.',
+    title:       'LangChain Tutorial: Build a RAG App in Python (2026)',
+    description: 'Beginner LangChain tutorial: build a working RAG app in Python with LCEL chains, a vector store and chat memory. Step-by-step with full code.',
     canonical:   'https://ailearnings.in/langchain-tutorial/',
     ogUrl:       'https://ailearnings.in/langchain-tutorial/',
     schema: [
@@ -1129,4 +1129,8 @@ async function main() {
   }
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+if (require.main === module) {
+  main().catch(err => { console.error(err); process.exit(1); });
+}
+
+module.exports = { PAGES };

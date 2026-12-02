@@ -1,6 +1,6 @@
 ---
-title: "OpenAI API: Chat, Embeddings & Streaming Without Errors (2026)"
-description: "OpenAI SDK throwing errors after v1.0? Chat completions, embeddings, and streaming with the current API — copy-paste code that actually runs today."
+title: "OpenAI Python SDK: Chat, Embeddings and Streaming (2026)"
+description: "Reference guide to the current OpenAI Python SDK: chat completions, embeddings, streaming, retries and error handling, with copy-paste examples."
 date: "2026-03-10"
 slug: "openai-api-complete-guide"
 keywords: ["OpenAI API guide", "OpenAI API tutorial", "GPT API", "OpenAI function calling"]

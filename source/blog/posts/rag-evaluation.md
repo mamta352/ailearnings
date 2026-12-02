@@ -1,6 +1,6 @@
 ---
-title: "RAG Evaluation: Stop Hallucinations Before Production (2026)"
-description: "RAG pipeline shipping wrong answers? RAGAS catches them — faithfulness, relevancy, context precision and recall measured with copy-paste Python code. Includes CI/CD integration."
+title: "RAG Evaluation with RAGAS: Metrics and Python Code (2026)"
+description: "How to evaluate a RAG pipeline: faithfulness, answer relevancy, context precision and recall explained, with a step-by-step RAGAS tutorial in Python."
 date: "2026-03-15"
 slug: "rag-evaluation"
 keywords: ["rag evaluation metrics", "ragas evaluation", "rag faithfulness", "rag answer relevancy", "llm evaluation rag", "context precision recall", "rag pipeline testing", "deepeval rag"]

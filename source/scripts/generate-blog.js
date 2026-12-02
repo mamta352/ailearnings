@@ -12,6 +12,7 @@ const fs   = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const hljs = require('highlight.js');
+const { resolveCanonical } = require('./lib/canonical');
 
 // Language display names and dot colors
 const LANG_META = {
@@ -182,7 +183,8 @@ function main() {
 
     const authorName  = meta.author || 'Mamta Chauhan';
     const authorTitle = meta.authorTitle || meta.author_title || 'Content Creator and AI Enthusiast';
-    const canonical   = `https://ailearnings.in/blog/${slug}/`;
+    const selfUrl     = `https://ailearnings.in/blog/${slug}/`;
+    const canonical   = resolveCanonical(meta.canonical, selfUrl, file);
     const mins        = readTime(content);
     const htmlContent = marked.parse(content);
 
@@ -201,12 +203,12 @@ function main() {
       headline: title,
       description: description,
       image: 'https://ailearnings.in/og-image.jpg',
-      url: canonical,
+      url: selfUrl,
       datePublished: date,
       dateModified: updatedAt,
       author: { '@type': 'Person', name: authorName, url: 'https://ailearnings.in/' },
       publisher: { '@type': 'Organization', name: 'AI Learning Hub', url: 'https://ailearnings.in/' },
-      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': selfUrl },
     }, null, 2);
 
     const breadcrumbSchema = JSON.stringify({
@@ -215,11 +217,11 @@ function main() {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ailearnings.in/' },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://ailearnings.in/blog/' },
-        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+        { '@type': 'ListItem', position: 3, name: title, item: selfUrl },
       ],
     }, null, 2);
 
-    const faqSchemaJson = extractFaqSchema(content, canonical);
+    const faqSchemaJson = extractFaqSchema(content, selfUrl);
     const faqSchemaBlock = faqSchemaJson
       ? `\n  <script type="application/ld+json">\n${faqSchemaJson}\n  </script>`
       : '';

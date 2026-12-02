@@ -1,6 +1,6 @@
 ---
-title: "Multi-Document RAG: RetrievalQA Breaks on 100+ Docs (2026)"
-description: "Single flat vector store fails at scale — wrong doc surfaces, versions clash, comparisons hallucinate. Fix it with routing, namespaces, RRF, and parent-child retrieval. Full LCEL code."
+title: "Multi-Document RAG: Query Many PDFs Accurately (2026)"
+description: "Build RAG over hundreds of documents without mixing up sources: metadata filtering, query routing and result fusion with LangChain LCEL code."
 date: "2026-03-15"
 slug: "multi-document-rag"
 keywords: ["multi document rag", "rag multiple documents", "multi source retrieval", "document routing rag", "rag pipeline multi document", "langchain multi document", "reciprocal rank fusion rag", "parent child retrieval"]

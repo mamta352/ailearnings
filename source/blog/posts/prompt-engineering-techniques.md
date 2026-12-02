@@ -1,6 +1,6 @@
 ---
-title: "Prompt Engineering: 17 Techniques That Fix Bad LLM Output (2026)"
-description: "LLM outputs still vague after tweaking temperature? These 17 techniques — CoT, few-shot, RAG prompting."
+title: "17 Prompt Engineering Techniques with Examples (2026)"
+description: "17 prompt engineering techniques with before-and-after examples: chain-of-thought, few-shot, structured output and self-critique. Includes Python code."
 date: "2026-03-15"
 slug: "prompt-engineering-techniques"
 keywords: ["prompt engineering techniques", "llm prompting", "zero-shot prompting", "few-shot prompting", "chain of thought prompting", "constrained output prompting", "prompt design"]
