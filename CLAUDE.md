@@ -155,6 +155,10 @@ Blog posts are being improved systematically by topic phase. When working on any
 
 After updating any blog post markdown: run `npm run generate:blog` from `source/`, then `npm run deploy`.
 
+### Daily Content Agent
+
+`source/scripts/daily-content-agent.sh` drafts at most one post per day with `claude -p` and opens a **draft PR** on `content/daily-YYYY-MM-DD` (never `main`). The agent's instructions are `source/agent/daily-content-prompt.md` and its allowed sources are `source/agent/sources.md`. It may only add one post and edit `source/seo-master.json` plus at most one existing post; the runner rejects anything else, then regenerates the site itself. Schedule with `source/scripts/install-daily-agent.sh` (launchd, 07:30 by default; `--uninstall` removes it). Logs: `~/Library/Logs/ailearnings-agent/`. Try it with `--dry-run` (local commit only, no push or PR).
+
 ### Static Output
 
 All pre-rendered HTML lands at the repo root (`blog/`, `projects/`, `paths/`, `[slug]/`). `.github/workflows/deploy.yml` stages the root into `_site/`, excluding `source/`, `docs/`, root `*.md`/notes files and tooling dirs, and deploys that to GitHub Pages. `docs/` holds internal docs only and is not published.
