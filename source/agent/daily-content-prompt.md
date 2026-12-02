@@ -56,13 +56,18 @@ Body requirements:
 - "What changed" in plain language, citing the primary source with a link.
 - First-principles explanation of the underlying concept, so the post teaches even after the news is old.
 - Working code where it helps (Python by default). Pin library versions in a comment. Use only APIs documented in the primary source or the official docs you fetched; if you cannot verify an API, explain conceptually instead of inventing code.
+- When you fetch a page for code, ask WebFetch to return the code blocks verbatim. If it cannot, say so in the PR body and keep the post's code to what was returned verbatim.
+- Before telling the reader to swap in a variant (a smaller model, another provider, another version), read that variant's own docs and show any extra steps it needs. Never write "just change X" unless its docs show identical usage.
+- Code must follow the post's own advice. If the text says "never split a table", the example code must not split tables.
 - Common mistakes, FAQ (5 to 7 questions as `###` headings), Key Takeaways, and "What to Learn Next" with 3 to 5 links to existing ailearnings.in pages (check the slug exists).
 - Link 2 to 3 relevant existing posts naturally in the body.
 
 Hard rules:
 - Never copy text from a source beyond a short quote (under 30 words) in quotation marks with a link. Explain in your own words.
 - Never state a benchmark, price, date or capability you did not read in a source you fetched. If sources disagree, say so.
-- No contractions or apostrophes anywhere in `title` or `description`, and avoid contractions in the body.
+- No apostrophes anywhere in `title` or `description`. In the body, avoid contractions ("do not", not "don't"), but write possessives normally ("IBM's benchmarks"). Never bend grammar to avoid an apostrophe.
+- Attribute every fact to the exact page it came from (blog post vs model card vs docs). If you cite "the blog", the fact must be on the blog page.
+- Report sources precisely: write "available in X" when that is what the source says, not "only in X", unless the source says only.
 - No hype words ("revolutionary", "game-changer"). No claims about this site's own authority.
 
 ## Step 4: Register the page
