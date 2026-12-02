@@ -673,6 +673,14 @@ const BLOG_POSTS = [
     "mins": 9
   },
   {
+    "slug": "granite-docling-pdf-to-markdown",
+    "title": "Granite Docling V2: Convert PDFs to Markdown for RAG (2026)",
+    "description": "Run IBM Granite Docling V2 to turn PDF pages into clean Markdown for RAG. Covers DocLang, setup with Transformers, vLLM serving and common mistakes.",
+    "date": "2026-12-02",
+    "date_display": "December 2, 2026",
+    "mins": 11
+  },
+  {
     "slug": "huggingface-training",
     "title": "HuggingFace Trainer: Fine-Tune Any Model in 50 Lines (2026)",
     "description": "Fine-tuning code too complex? HuggingFace Trainer API does it in 50 lines — dataset loading, tokenization, training args, and evaluation.",
