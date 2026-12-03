@@ -1,7 +1,7 @@
 {
   "generated": "2026-03-26T18:29:55.015Z",
   "gsc_range": "2025-12-26 to 2026-03-26",
-  "total": 178,
+  "total": 179,
   "with_gsc": 27,
   "with_issues": 31,
   "pages": [
@@ -4604,6 +4604,31 @@
       "top_queries": [],
       "issues": [],
       "notes": "agent draft 2026-12-02",
+      "seo": {
+        "intent": "tutorial",
+        "hook": "build",
+        "priority": "medium"
+      }
+    },
+    {
+      "url": "https://ailearnings.in/blog/train-multi-agent-llm-reinforcement-learning/",
+      "slug": "train-multi-agent-llm-reinforcement-learning",
+      "type": "blog",
+      "source_file": "source/blog/posts/train-multi-agent-llm-reinforcement-learning.md",
+      "title": "Train Multi-Agent LLMs with Reinforcement Learning (2026)",
+      "title_length": 57,
+      "description": "Learn how LLM agents learn to cooperate through a shared team reward and GRPO, then run the TRL multi-agent swarm example on two GPUs.",
+      "desc_length": 134,
+      "keywords": "train multi-agent llm with reinforcement learning, multi-agent reinforcement learning llm, cooperative multi-agent rl, llm agent swarm training, trl grpo multi-agent, team reward reinforcement learning, how to train ai agents to communicate",
+      "date": "2026-12-03",
+      "level": "advanced",
+      "impressions": 0,
+      "clicks": 0,
+      "ctr_pct": 0,
+      "position": 0,
+      "top_queries": [],
+      "issues": [],
+      "notes": "agent draft 2026-12-03",
       "seo": {
         "intent": "tutorial",
         "hook": "build",
