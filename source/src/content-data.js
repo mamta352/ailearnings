@@ -857,6 +857,14 @@ const BLOG_POSTS = [
     "mins": 10
   },
   {
+    "slug": "train-multi-agent-llm-reinforcement-learning",
+    "title": "Train Multi-Agent LLMs with Reinforcement Learning (2026)",
+    "description": "Learn how LLM agents learn to cooperate through a shared team reward and GRPO, then run the TRL multi-agent swarm example on two GPUs.",
+    "date": "2026-12-03",
+    "date_display": "December 3, 2026",
+    "mins": 12
+  },
+  {
     "slug": "transformer-architecture-explained",
     "title": "Transformer Architecture: How Attention Powers LLMs (2026)",
     "description": "Cannot debug LLM behavior without understanding transformers. Multi-head attention, positional encoding, feed-forward layers.",
