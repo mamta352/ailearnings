@@ -857,6 +857,14 @@ const BLOG_POSTS = [
     "mins": 10
   },
   {
+    "slug": "this-week-in-ai-2026-12-04",
+    "title": "This Week in AI, Explained: December 4 Edition (2026)",
+    "description": "What changed in AI this week for developers: Mistral multimodal embeddings, GLM-5.4, Molmo 3, ty 1.0 and more, with sources and next steps.",
+    "date": "2026-12-04",
+    "date_display": "December 4, 2026",
+    "mins": 8
+  },
+  {
     "slug": "train-multi-agent-llm-reinforcement-learning",
     "title": "Train Multi-Agent LLMs with Reinforcement Learning (2026)",
     "description": "Learn how LLM agents learn to cooperate through a shared team reward and GRPO, then run the TRL multi-agent swarm example on two GPUs.",
