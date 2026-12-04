@@ -1,7 +1,7 @@
 {
   "generated": "2026-03-26T18:29:55.015Z",
   "gsc_range": "2025-12-26 to 2026-03-26",
-  "total": 179,
+  "total": 180,
   "with_gsc": 27,
   "with_issues": 31,
   "pages": [
@@ -4631,6 +4631,31 @@
       "notes": "agent draft 2026-12-03",
       "seo": {
         "intent": "tutorial",
+        "hook": "build",
+        "priority": "medium"
+      }
+    },
+    {
+      "url": "https://ailearnings.in/blog/this-week-in-ai-2026-12-04/",
+      "slug": "this-week-in-ai-2026-12-04",
+      "type": "blog",
+      "source_file": "source/blog/posts/this-week-in-ai-2026-12-04.md",
+      "title": "This Week in AI, Explained: December 4 Edition (2026)",
+      "title_length": 53,
+      "description": "What changed in AI this week for developers: Mistral multimodal embeddings, GLM-5.4, Molmo 3, ty 1.0 and more, with sources and next steps.",
+      "desc_length": 139,
+      "keywords": "this week in ai, ai news for developers, mistral multimodal embed, glm-5.4 mistral cloud, molmo 3, ty 1.0 python type checker, granite docling v2, evaluate ai agents hugging face",
+      "date": "2026-12-04",
+      "level": "beginner",
+      "impressions": 0,
+      "clicks": 0,
+      "ctr_pct": 0,
+      "position": 0,
+      "top_queries": [],
+      "issues": [],
+      "notes": "agent draft 2026-12-04",
+      "seo": {
+        "intent": "learning",
         "hook": "build",
         "priority": "medium"
       }
