@@ -55,7 +55,7 @@ for (const f of blogFiles) {
   const raw     = fs.readFileSync(path.join(blogDir, f), 'utf8');
   if (resolveCanonical(frontmatterCanonical(raw), selfUrl, f) !== selfUrl) continue;
   const lastmod = getLastmod(path.join(blogDir, f));
-  blogUrls.push(urlEntry(`${BASE}/blog/${slug}/`, lastmod));
+  blogUrls.push(urlEntry(`${BASE}/blog/${slug}/`, lastmod, 'weekly'));
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap-blog.xml'), wrap(blogUrls));
 console.log(`✓ sitemap-blog.xml — ${blogUrls.length} URLs`);

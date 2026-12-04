@@ -4632,7 +4632,7 @@
       "seo": {
         "intent": "tutorial",
         "hook": "build",
-        "priority": "medium"
+        "priority": "high"
       }
     },
     {
@@ -4657,7 +4657,7 @@
       "seo": {
         "intent": "learning",
         "hook": "build",
-        "priority": "medium"
+        "priority": "high"
       }
     }
   ]
