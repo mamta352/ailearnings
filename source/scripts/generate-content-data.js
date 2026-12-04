@@ -32,7 +32,14 @@ if (fs.existsSync(SEO_MASTER)) {
 
 const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
 
+const FRESH_DAYS = 14;
+const FRESH_CUTOFF = new Date(Date.now() - FRESH_DAYS * 86400000).toISOString().slice(0, 10);
+
 function seoSort(a, b) {
+  // 0. posts from the last FRESH_DAYS days first, newest first
+  const fa = a.date >= FRESH_CUTOFF, fb = b.date >= FRESH_CUTOFF;
+  if (fa !== fb) return fa ? -1 : 1;
+  if (fa && a.date !== b.date) return b.date.localeCompare(a.date);
   const sa = seoMap[a.slug] || { priority: 'low', impressions: 0, ctr_pct: 0 };
   const sb = seoMap[b.slug] || { priority: 'low', impressions: 0, ctr_pct: 0 };
   // 1. priority high → medium → low
