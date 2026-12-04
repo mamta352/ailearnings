@@ -108,9 +108,17 @@ if [[ "$STATUS" == SKIP:* ]]; then
   DELETE_LOCAL_BRANCH=1
   exit 0
 fi
-[[ "$STATUS" =~ ^POST:\ ([a-z0-9-]+)$ ]] || fail "unexpected status: $STATUS"
-SLUG="${BASH_REMATCH[1]}"
-POST="source/blog/posts/${SLUG}.md"
+MAX_POSTS=1
+[[ "$WEEKDAY" == "Friday" ]] && MAX_POSTS=2
+SLUGS=()
+while IFS= read -r line; do
+  [[ -z "$line" ]] && continue
+  [[ "$line" =~ ^POST:\ ([a-z0-9-]+)$ ]] || fail "unexpected status line: $line"
+  SLUGS+=("${BASH_REMATCH[1]}")
+done < "$STATUS_FILE"
+[[ "${#SLUGS[@]}" -ge 1 && "${#SLUGS[@]}" -le "$MAX_POSTS" ]] || fail "expected 1 to ${MAX_POSTS} posts, status lists ${#SLUGS[@]}"
+[[ "$(printf '%s\n' "${SLUGS[@]}" | sort -u | wc -l | tr -d ' ')" == "${#SLUGS[@]}" ]] || fail "duplicate slug in status"
+SLUG_LIST="${SLUGS[*]}"
 [[ -s "$PR_BODY_FILE" ]] || fail "agent wrote no PR body"
 
 cd "$WT"
@@ -125,8 +133,11 @@ assert_paths '^source/blog/posts/[a-z0-9-]+\.md$|^source/seo-master\.json$|^sour
 
 NEW_POSTS="$(git status --porcelain --untracked-files=all -- source/blog/posts | grep -c '^??' || true)"
 EDITED_POSTS="$(git status --porcelain -- source/blog/posts | grep -c '^ M' || true)"
-[[ "$NEW_POSTS" == "1" ]] || fail "expected exactly 1 new post, found $NEW_POSTS"
+[[ "$NEW_POSTS" == "${#SLUGS[@]}" ]] || fail "expected ${#SLUGS[@]} new post(s), found $NEW_POSTS"
 [[ "$EDITED_POSTS" -le 1 ]] || fail "agent edited $EDITED_POSTS existing posts (max 1)"
+
+for SLUG in "${SLUGS[@]}"; do
+POST="source/blog/posts/${SLUG}.md"
 [[ -f "$POST" ]] || fail "status names $POST but it does not exist"
 
 node - "$POST" "$SLUG" <<'NODE' || fail "frontmatter or seo-master validation failed"
@@ -145,6 +156,7 @@ const seo = JSON.parse(fs.readFileSync('source/seo-master.json', 'utf8'));
 const hits = seo.pages.filter(p => p.url === `https://ailearnings.in/blog/${slug}/`);
 if (hits.length !== 1) throw new Error(`seo-master has ${hits.length} entries for ${slug}`);
 NODE
+done
 
 log "regenerating site"
 (
@@ -155,21 +167,23 @@ log "regenerating site"
 ) || fail "site generation failed"
 
 assert_paths '^source/blog/posts/[a-z0-9-]+\.md$|^source/seo-master\.json$|^source/src/content-data\.js$|^blog/|^sitemap[a-z-]*\.xml$|^source/node_modules$'
-[[ -f "blog/${SLUG}/index.html" ]] || fail "blog/${SLUG}/index.html was not generated"
+for SLUG in "${SLUGS[@]}"; do
+  [[ -f "blog/${SLUG}/index.html" ]] || fail "blog/${SLUG}/index.html was not generated"
+done
 
 git status --porcelain --untracked-files=all | cut -c4- | grep -v '^source/node_modules$' | tr '\n' '\0' | xargs -0 git add --
-git commit --quiet -m "Daily content: ${SLUG}" || fail "commit failed"
+git commit --quiet -m "Daily content: ${SLUG_LIST// /, }" || fail "commit failed"
 log "committed $(git rev-parse --short HEAD)"
 
 if [[ "$DRY_RUN" == "1" ]]; then
   log "dry run: not pushing. Inspect with: git -C $REPO log -1 -p $BRANCH"
-  notify "Dry run drafted ${SLUG} on local branch ${BRANCH}"
+  notify "Dry run drafted ${SLUG_LIST} on local branch ${BRANCH}"
   exit 0
 fi
 
 git push --quiet -u origin "$BRANCH" || fail "push failed"
 PR_URL="$(gh pr create --draft --base main --head "$BRANCH" \
-  --title "Daily content: ${SLUG}" --body-file "$PR_BODY_FILE")" || fail "gh pr create failed"
+  --title "Daily content: ${SLUG_LIST// /, }" --body-file "$PR_BODY_FILE")" || fail "gh pr create failed"
 DELETE_LOCAL_BRANCH=1
 log "opened $PR_URL"
-notify "Draft PR ready: ${SLUG}"
+notify "Draft PR ready: ${SLUG_LIST}"
