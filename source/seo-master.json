@@ -1,7 +1,7 @@
 {
   "generated": "2026-03-26T18:29:55.015Z",
   "gsc_range": "2025-12-26 to 2026-03-26",
-  "total": 180,
+  "total": 181,
   "with_gsc": 27,
   "with_issues": 31,
   "pages": [
@@ -4658,6 +4658,31 @@
         "intent": "learning",
         "hook": "build",
         "priority": "high"
+      }
+    },
+    {
+      "url": "https://ailearnings.in/blog/run-qwen-4-locally/",
+      "slug": "run-qwen-4-locally",
+      "type": "blog",
+      "source_file": "source/blog/posts/run-qwen-4-locally.md",
+      "title": "Run Qwen 4 Locally: Qwen4-35B-A3B Setup Guide (2026)",
+      "title_length": 52,
+      "description": "Run Qwen4-35B-A3B locally with llama.cpp or vLLM, control reasoning effort, and see why a 3B-active MoE model needs 33 GB at 4-bit.",
+      "desc_length": 131,
+      "keywords": "run qwen 4 locally, qwen4-35b-a3b, qwen 4 llama.cpp, qwen 4 gguf, qwen 4 reasoning effort, qwen 4 vllm, qwen 4 hardware requirements, mixture of experts active parameters",
+      "date": "2026-12-06",
+      "level": "intermediate",
+      "impressions": 0,
+      "clicks": 0,
+      "ctr_pct": 0,
+      "position": 0,
+      "top_queries": [],
+      "issues": [],
+      "notes": "agent draft 2026-12-06",
+      "seo": {
+        "intent": "learning",
+        "hook": "build",
+        "priority": "medium"
       }
     }
   ]
