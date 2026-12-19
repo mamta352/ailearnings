@@ -45,7 +45,7 @@ This week (November 27 to December 4, 2026) six releases pass that test. For eac
 
 The post says this matches the list price of GLM-5.3.
 
-**Why a developer should care.** Cached input is one tenth the price of fresh input. If your app sends the same long system prompt or document on every request, caching is the single biggest lever on cost; see [LLM API cost optimization](/blog/llm-api-cost-optimization/) for how to structure prompts so the cache actually hits. A 1M-token window also does not remove the need for retrieval: long contexts are slower and more expensive per call, and our [context window vs RAG](/blog/context-window-rag/) guide explains when each one wins.
+**Why a developer should care.** Cached input is one tenth the price of fresh input. If your app sends the same long system prompt or document on every request, caching is the single biggest lever on cost; see [LLM API cost optimization](/blog/llm-api-cost-optimization/) for how to structure prompts so the cache actually hits. A 1M-token window also does not remove the need for retrieval: long contexts are slower and more expensive per call, and our [context window vs RAG](/blog/rag-architecture-guide/) guide explains when each one wins.
 
 The announcement does not publish benchmarks or a license, so test it on your own tasks before switching.
 
@@ -160,6 +160,6 @@ The Hugging Face post reports between about $7 and $220 for a full run of its be
 
 - [Embeddings Explained](/blog/embeddings-explained/): the concept behind multimodal search
 - [Embedding Model Comparison](/blog/embedding-model-comparison/): how to choose an embedding model for your data
-- [Context Window vs RAG](/blog/context-window-rag/): when a long context replaces retrieval and when it does not
+- [Context Window vs RAG](/blog/rag-architecture-guide/): when a long context replaces retrieval and when it does not
 - [Agent Evaluation](/blog/agent-evaluation/): how to measure agent quality reliably
 - [Granite Docling V2: Convert PDFs to Markdown for RAG](/blog/granite-docling-pdf-to-markdown/): the full parsing tutorial

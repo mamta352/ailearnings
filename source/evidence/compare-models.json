@@ -1,0 +1,15 @@
+{
+  "slug": "compare-models",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {},
+  "stub": "evidence/stubs/compare-models.py",
+  "code_blocks": {
+    "total": 2,
+    "executed": 2,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

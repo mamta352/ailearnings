@@ -520,5 +520,4 @@ Run your benchmark test set with single-prompt and ensembled versions. If the en
 - [Prompt Engineering Techniques](/blog/prompt-engineering-techniques/) — foundational techniques that advanced patterns build on
 - [Chain-of-Thought Prompting Explained](/blog/chain-of-thought-prompting/) — the reasoning technique at the heart of most advanced patterns
 - [Build AI Agents Step-by-Step](/blog/build-ai-agents/) — put these techniques into a complete agent implementation
-- [Prompt Engineering Best Practices](/blog/prompt-engineering-best-practices/) — version, test, and monitor the individual prompts inside your chains
 - [Prompt Templates for AI Applications](/blog/prompt-templates/) — manage each step of a prompt chain as a reusable, versioned artifact

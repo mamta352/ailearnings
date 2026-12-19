@@ -261,7 +261,7 @@ Yes. The entire pipeline runs locally. Use Ollama + Llama 3 for the LLM, `BAAI/b
 
 ## What to Learn Next
 
-- **Build a full RAG pipeline** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **Build a full RAG pipeline** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **Evaluate your RAG system** → [RAG Evaluation with RAGAS](/blog/rag-evaluation/)
 - **Handle multiple documents** → [Multi-Document RAG](/blog/multi-document-rag/)
 - **RAG vs fine-tuning decision guide** → [RAG vs Fine-tuning](/blog/rag-vs-finetuning/)

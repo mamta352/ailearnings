@@ -196,5 +196,5 @@ RLHF (Reinforcement Learning from Human Feedback) is the training stage that tur
 - [Transformer Architecture Explained: How Attention Powers LLMs](/blog/transformer-architecture-explained/)
 - [LLM Fine-Tuning Guide: When and How to Fine-Tune](/blog/llm-fine-tuning-guide/)
 - [Open Source LLMs Guide: Run Models Locally](/blog/open-source-llms-guide/)
-- [Prompt Engineering Guide: Write Better Prompts](/blog/prompt-engineering-guide/)
+- [Prompt Engineering Guide: Write Better Prompts](/blog/prompt-engineering-techniques/)
 - [RAG Explained: Retrieval-Augmented Generation](/blog/rag-explained/)

@@ -396,8 +396,7 @@ Use a registry when templates are loaded dynamically (from a database or config 
 
 ## What to Learn Next
 
-- [Prompt Engineering Best Practices](/blog/prompt-engineering-best-practices/) — evaluation harnesses and lifecycle management for the templates you build
+- [Prompt Engineering Best Practices](/blog/prompt-engineering-techniques/) — evaluation harnesses and lifecycle management for the templates you build
 - [System Prompts: How to Control LLM Behavior](/blog/system-prompts-guide/) — the content that belongs in your template system prompts
-- [Prompt Engineering Examples](/blog/prompt-engineering-examples/) — copy-paste patterns to populate your template registry
 - [Advanced Prompt Engineering](/blog/advanced-prompt-engineering/) — chain templates into multi-step pipelines for complex workflows
 - [Prompt Injection Attacks and How to Prevent Them](/blog/prompt-injection/) — how template structure prevents user content from corrupting instructions

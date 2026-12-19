@@ -1,0 +1,726 @@
+{
+  "eyebrow": "Free learning path",
+  "headline": "Become an AI Engineer",
+  "lead": "Six modules for developers who already write code. Start with how language models behave, then build retrieval, agents and the systems that control them. Reference posts and projects are live today. The module lessons that tie them together are written one at a time.",
+  "glance": [
+    [
+      "Cost",
+      "Free, no ads"
+    ],
+    [
+      "Modules",
+      "6"
+    ],
+    [
+      "For",
+      "Developers who can write basic Python"
+    ],
+    [
+      "Format",
+      "Read, run the code, build a project"
+    ],
+    [
+      "Account",
+      "None needed"
+    ]
+  ],
+  "outcomes": [
+    "Explain how an AI application is put together and set up a project to build in",
+    "Choose a model and predict its behaviour, cost and limits",
+    "Build a retrieval-augmented generation (RAG) system and measure whether it works",
+    "Build an agent that uses tools, and test whether it picks the right ones",
+    "Control what the model sees, what it costs and what it is allowed to do",
+    "Design several cooperating agents and evaluate how they behave"
+  ],
+  "prerequisites": "You can write basic Python and use the command line. You do not need a machine learning background. Some lessons call a model API that charges for use, and each lesson says what it needs.",
+  "modules": [
+    {
+      "n": 1,
+      "title": "Start here",
+      "outcome": "describe the parts of an AI application and have a working project to build in.",
+      "topics": "the AI application stack, APIs and SDKs, setting up Python and keys, cost basics",
+      "read": [
+        {
+          "title": "AI Foundations for Developers",
+          "url": "/blog/roadmap-guides/ai-foundations-for-developers/"
+        },
+        {
+          "title": "Python for AI: Complete Guide",
+          "url": "/blog/roadmap-guides/python-for-ai-complete-guide/"
+        },
+        {
+          "title": "OpenAI API Complete Guide",
+          "url": "/blog/openai-api-complete-guide/"
+        }
+      ],
+      "build": {
+        "title": "AI Chatbot",
+        "url": "/projects/ai-chatbot-python/"
+      },
+      "groups": [
+        {
+          "title": "The AI application stack",
+          "items": [
+            {
+              "t": "Model, prompt, retrieval, tools and harness: where each fits"
+            },
+            {
+              "t": "What your code does and what the model does"
+            }
+          ],
+          "lessonSlug": "ai-app-stack"
+        },
+        {
+          "title": "Your working setup",
+          "items": [
+            {
+              "t": "A Python environment"
+            },
+            {
+              "t": "Keeping API keys out of your code"
+            }
+          ],
+          "lessonSlug": "python-setup"
+        },
+        {
+          "title": "APIs and SDKs",
+          "items": [
+            {
+              "t": "Calling a model and reading the response"
+            },
+            {
+              "t": "Messages, system prompts and streaming"
+            },
+            {
+              "t": "Tokens and what a request costs"
+            }
+          ],
+          "lessonSlug": "first-api-call"
+        }
+      ],
+      "flow": [
+        "Prompt",
+        "Model",
+        "Response",
+        "Your app"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "LLM fundamentals",
+      "outcome": "choose a model and predict its behaviour, cost and limits.",
+      "topics": "tokens and transformers, attention, how models are evaluated, prompting techniques. Planned lessons: how a model is trained end to end, reasoning models, mixture of experts and long context.",
+      "read": [
+        {
+          "title": "How LLMs Work",
+          "url": "/blog/how-llms-work/"
+        },
+        {
+          "title": "Transformer Architecture Explained",
+          "url": "/blog/transformer-architecture-explained/"
+        },
+        {
+          "title": "Attention Mechanism Explained",
+          "url": "/blog/attention-mechanism-explained/"
+        },
+        {
+          "title": "LLM Benchmarks",
+          "url": "/blog/llm-benchmarks/"
+        },
+        {
+          "title": "LLM Evaluation",
+          "url": "/blog/llm-evaluation/"
+        },
+        {
+          "title": "Prompt Engineering Techniques",
+          "url": "/blog/prompt-engineering-techniques/"
+        },
+        {
+          "title": "Chain-of-Thought Prompting",
+          "url": "/blog/chain-of-thought-prompting/"
+        }
+      ],
+      "build": {
+        "text": "A token and sampling playground"
+      },
+      "groups": [
+        {
+          "title": "How models work",
+          "items": [
+            {
+              "t": "Tokens and the transformer"
+            },
+            {
+              "t": "Attention"
+            },
+            {
+              "t": "How a model is trained: web data, pre-training, fine-tuning, reinforcement learning",
+              "planned": true
+            }
+          ],
+          "lessonSlug": "llm-mechanics"
+        },
+        {
+          "title": "Prompting",
+          "items": [
+            {
+              "t": "Zero-shot, few-shot and chain-of-thought"
+            },
+            {
+              "t": "Structured output you can parse"
+            },
+            {
+              "t": "Testing a prompt against a labeled set"
+            }
+          ],
+          "lessonSlug": "prompting-in-practice"
+        },
+        {
+          "title": "Frontier models",
+          "items": [
+            {
+              "t": "Benchmarks and what they do not tell you"
+            },
+            {
+              "t": "LLM evaluation"
+            }
+          ],
+          "lessonSlug": "compare-models"
+        },
+        {
+          "title": "Newer topics",
+          "items": [
+            {
+              "t": "Reasoning models and thinking budgets",
+              "planned": true
+            },
+            {
+              "t": "Mixture of experts and long context",
+              "planned": true
+            },
+            {
+              "t": "Open-weight model case studies",
+              "planned": true
+            }
+          ]
+        }
+      ],
+      "flow": [
+        "Text",
+        "Tokens",
+        "Transformer",
+        "Next token"
+      ]
+    },
+    {
+      "n": 3,
+      "title": "RAG and retrieval",
+      "outcome": "build a retrieval system over your own documents and measure whether it works.",
+      "topics": "chunking, embeddings and vector search, hybrid search, reranking, evaluation. Planned lessons: query rewriting, metadata filtering and access control, retrieval metrics.",
+      "read": [
+        {
+          "title": "Build a RAG App",
+          "url": "/blog/build-rag-app/"
+        },
+        {
+          "title": "RAG Explained",
+          "url": "/blog/rag-explained/"
+        },
+        {
+          "title": "Embeddings Explained",
+          "url": "/blog/embeddings-explained/"
+        },
+        {
+          "title": "Vector Database Guide",
+          "url": "/blog/vector-database-guide/"
+        },
+        {
+          "title": "Document Chunking Strategies",
+          "url": "/blog/document-chunking-strategies/"
+        },
+        {
+          "title": "Hybrid Search RAG",
+          "url": "/blog/hybrid-search-rag/"
+        },
+        {
+          "title": "RAG Architecture Guide",
+          "url": "/blog/rag-architecture-guide/"
+        },
+        {
+          "title": "RAG Evaluation",
+          "url": "/blog/rag-evaluation/"
+        },
+        {
+          "title": "Multi-Document RAG",
+          "url": "/blog/multi-document-rag/"
+        },
+        {
+          "title": "Production RAG",
+          "url": "/blog/production-rag/"
+        }
+      ],
+      "build": {
+        "title": "RAG Document Assistant",
+        "url": "/projects/rag-document-assistant/"
+      },
+      "groups": [
+        {
+          "title": "Ingestion",
+          "items": [
+            {
+              "t": "Loading documents and chunking them"
+            },
+            {
+              "t": "Embeddings and vector stores"
+            }
+          ],
+          "lessonSlug": "rag-ingestion"
+        },
+        {
+          "title": "Retrieval",
+          "items": [
+            {
+              "t": "Similarity search and hybrid search"
+            },
+            {
+              "t": "Reranking and context ordering"
+            },
+            {
+              "t": "Query rewriting",
+              "planned": true
+            },
+            {
+              "t": "Metadata filtering and access control",
+              "planned": true
+            }
+          ],
+          "lessonSlug": "rag-retrieval"
+        },
+        {
+          "title": "Answering",
+          "items": [
+            {
+              "t": "Grounded prompts and citations"
+            },
+            {
+              "t": "Saying I do not know when the sources are silent"
+            }
+          ],
+          "lessonSlug": "rag-answering"
+        },
+        {
+          "title": "Measuring",
+          "items": [
+            {
+              "t": "RAG evaluation"
+            },
+            {
+              "t": "Production concerns"
+            },
+            {
+              "t": "Retrieval metrics: recall at k and MRR",
+              "planned": true
+            }
+          ],
+          "lessonSlug": "rag-measuring"
+        }
+      ],
+      "flow": [
+        "Documents",
+        "Chunks",
+        "Embeddings",
+        "Vector store",
+        "Retrieve",
+        "Answer"
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Agents and tools",
+      "outcome": "build an agent that uses tools, and test whether it chooses them correctly.",
+      "topics": "function calling, planning, evaluating agents. Planned lessons: workflows versus agents, building an MCP server, Agent Skills, agentic RAG, tool-calling evals.",
+      "read": [
+        {
+          "title": "Build AI Agents",
+          "url": "/blog/build-ai-agents/"
+        },
+        {
+          "title": "LLM Function Calling",
+          "url": "/blog/llm-function-calling/"
+        },
+        {
+          "title": "Agent Planning",
+          "url": "/blog/agent-planning/"
+        },
+        {
+          "title": "Agent Evaluation",
+          "url": "/blog/agent-evaluation/"
+        }
+      ],
+      "build": {
+        "title": "AI Data Analyst",
+        "url": "/projects/ai-data-analyst/"
+      },
+      "groups": [
+        {
+          "title": "Agent basics",
+          "items": [
+            {
+              "t": "The agent loop"
+            },
+            {
+              "t": "Workflows versus agents, with stop conditions and budgets"
+            }
+          ],
+          "lessonSlug": "agent-basics"
+        },
+        {
+          "title": "Tools",
+          "items": [
+            {
+              "t": "Function calling"
+            },
+            {
+              "t": "Building an MCP server",
+              "planned": true
+            },
+            {
+              "t": "Agent Skills: skills, tools and subagents",
+              "planned": true
+            }
+          ],
+          "lessonSlug": "agent-tool-calling"
+        },
+        {
+          "title": "Evaluation",
+          "items": [
+            {
+              "t": "Judging whether an agent works"
+            },
+            {
+              "t": "Tool-calling evals: selection and argument accuracy"
+            },
+            {
+              "t": "Agentic RAG: retrieval as a tool",
+              "planned": true
+            }
+          ],
+          "lessonSlug": "agent-evals"
+        }
+      ],
+      "flow": [
+        "Question",
+        "Model",
+        "Tool call",
+        "Result",
+        "Answer"
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Harness engineering",
+      "outcome": "control what the model sees, what it costs and what it is allowed to do.",
+      "topics": "an agent as a model plus a harness, context engineering, prompt caching, semantic caching and model routing, memory across sessions, guardrails, harness evals.",
+      "read": [
+        {
+          "title": "Agent Memory",
+          "url": "/blog/agent-memory/"
+        },
+        {
+          "title": "Prompt Injection",
+          "url": "/blog/prompt-injection/"
+        },
+        {
+          "title": "AI Application Architecture",
+          "url": "/blog/ai-application-architecture/"
+        },
+        {
+          "title": "Deploying AI Applications",
+          "url": "/blog/deploying-ai-applications/"
+        }
+      ],
+      "build": {
+        "text": "A coding agent with project memory"
+      },
+      "groups": [
+        {
+          "title": "The harness",
+          "items": [
+            {
+              "t": "Agent = model + harness, with Claude Code and Codex as reference designs",
+              "planned": true
+            }
+          ]
+        },
+        {
+          "title": "Context and cost",
+          "items": [
+            {
+              "t": "Context engineering: context rot, compaction, trimming tool results",
+              "planned": true
+            },
+            {
+              "t": "Prompt caching",
+              "planned": true
+            },
+            {
+              "t": "Semantic caching and model routing",
+              "planned": true
+            }
+          ]
+        },
+        {
+          "title": "Memory and safety",
+          "items": [
+            {
+              "t": "Prompt injection"
+            },
+            {
+              "t": "Agent memory"
+            },
+            {
+              "t": "Memory across sessions: staleness and cleanup",
+              "planned": true
+            },
+            {
+              "t": "Permission checks and sandboxes",
+              "planned": true
+            }
+          ]
+        },
+        {
+          "title": "Shipping",
+          "items": [
+            {
+              "t": "Application architecture"
+            },
+            {
+              "t": "Deploying AI applications"
+            },
+            {
+              "t": "Harness evals: score, cost and latency per change",
+              "planned": true
+            }
+          ]
+        }
+      ],
+      "flow": [
+        "Input",
+        "Context builder",
+        "Model",
+        "Tools",
+        "Memory"
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Multi-agent systems",
+      "outcome": "design several agents that cooperate, and grade how they behave.",
+      "topics": "multi-agent patterns, long-running agents, agent evaluation. Planned lessons: the A2A protocol, prompt optimisation, eval gates in CI, trace grading.",
+      "read": [
+        {
+          "title": "Multi-Agent Systems",
+          "url": "/blog/multi-agent-systems/"
+        },
+        {
+          "title": "Training Multi-Agent LLMs with Reinforcement Learning",
+          "url": "/blog/train-multi-agent-llm-reinforcement-learning/"
+        }
+      ],
+      "build": {
+        "title": "Multi-Agent Research System",
+        "url": "/projects/multi-agent-research-system/"
+      },
+      "groups": [
+        {
+          "title": "Patterns",
+          "items": [
+            {
+              "t": "Multi-agent systems"
+            },
+            {
+              "t": "Subagents and context isolation",
+              "planned": true
+            },
+            {
+              "t": "Agents as tools versus handoffs",
+              "planned": true
+            },
+            {
+              "t": "Orchestrator-worker and maker-checker",
+              "planned": true
+            }
+          ]
+        },
+        {
+          "title": "Training",
+          "items": [
+            {
+              "t": "Reinforcement learning for multi-agent LLMs"
+            }
+          ]
+        },
+        {
+          "title": "Long-running work",
+          "items": [
+            {
+              "t": "Progress files, checkpoints and verification loops",
+              "planned": true
+            },
+            {
+              "t": "The A2A protocol",
+              "planned": true
+            }
+          ]
+        },
+        {
+          "title": "Operating it",
+          "items": [
+            {
+              "t": "Prompt optimisation with DSPy and GEPA",
+              "planned": true
+            },
+            {
+              "t": "Eval gates in CI",
+              "planned": true
+            },
+            {
+              "t": "Agent trace grading and failure attribution",
+              "planned": true
+            }
+          ]
+        }
+      ],
+      "flow": [
+        "Task",
+        "Orchestrator",
+        "Workers",
+        "Checker",
+        "Result"
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Outcome",
+      "One sentence on what you can do afterwards."
+    ],
+    [
+      "Lesson",
+      "The idea from first principles, then a worked example."
+    ],
+    [
+      "Tested code",
+      "Runs on the versions we list. If we did not run it, we say so."
+    ],
+    [
+      "Exercise",
+      "A task, and what correct output looks like."
+    ],
+    [
+      "Go deeper",
+      "Free outside resources, each with a line on why it is worth your time."
+    ]
+  ],
+  "projects": [
+    [
+      "AI Chatbot",
+      "/projects/ai-chatbot-python/",
+      "API basics, Gradio UI",
+      "Beginner"
+    ],
+    [
+      "Document Summarizer",
+      "/projects/document-summarizer/",
+      "PDF processing, map-reduce",
+      "Beginner"
+    ],
+    [
+      "AI Email Writer",
+      "/projects/ai-email-writer/",
+      "Prompt templates, Streamlit",
+      "Beginner"
+    ],
+    [
+      "RAG Document Assistant",
+      "/projects/rag-document-assistant/",
+      "Full RAG pipeline",
+      "Intermediate"
+    ],
+    [
+      "AI Support Bot",
+      "/projects/ai-support-bot/",
+      "Production chatbot",
+      "Intermediate"
+    ],
+    [
+      "AI Data Analyst",
+      "/projects/ai-data-analyst/",
+      "Code generation",
+      "Intermediate"
+    ],
+    [
+      "AI Personal Knowledge Base",
+      "/projects/ai-personal-knowledge-base/",
+      "Complex RAG",
+      "Advanced"
+    ],
+    [
+      "Multi-Agent Research System",
+      "/projects/multi-agent-research-system/",
+      "Async agents",
+      "Advanced"
+    ]
+  ],
+  "faq": [
+    [
+      "Is it free?",
+      "Yes. There are no ads and no paywall. Some lessons call a model API that charges you, and each lesson says what it needs."
+    ],
+    [
+      "Do I need an account?",
+      "No. We do not store anything about you, so we cannot see which lessons you have read or how far you have got. Keep your own checklist if you want to track where you are."
+    ],
+    [
+      "Why do modules say lesson planned?",
+      "We publish a module lesson only when its code has been run and a person has read it, so they are written one at a time. The reference posts for each topic are linked in the meantime."
+    ],
+    [
+      "Can I trust the code in the reference posts?",
+      "A post marked Code run has been run on the versions it lists, and says what was not run. Other posts have not been re-checked yet, so read the documentation for the version you use."
+    ],
+    [
+      "How do I report a mistake?",
+      "Use the GitHub discussions and name the lesson and your versions."
+    ]
+  ],
+  "author": {
+    "name": "Mamta Chauhan",
+    "title": "Content Creator and AI Enthusiast",
+    "text": "Lessons are drafted with AI assistance and edited by a named person. See how we make lessons."
+  },
+  "whatYouGet": [
+    [
+      "Written lessons",
+      "Each module becomes one lesson with a worked example, in the same five parts."
+    ],
+    [
+      "Code we run",
+      "Code is run in a pinned environment. The lesson lists the versions and says what was not run."
+    ],
+    [
+      "Exercises",
+      "A task with a description of correct output, so you can check your own work."
+    ],
+    [
+      "Free resources to go deeper",
+      "Outside links, each with a line on why it is worth your time."
+    ],
+    [
+      "Questions and fixes",
+      "Ask or report a mistake in the GitHub discussions."
+    ]
+  ],
+  "notIncluded": "There are no live sessions, no certificates, no accounts and no progress tracking. It is a free set of written lessons and projects.",
+  "instructorsTitle": "Who writes it"
+}

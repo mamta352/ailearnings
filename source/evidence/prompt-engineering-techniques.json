@@ -1,0 +1,17 @@
+{
+  "slug": "prompt-engineering-techniques",
+  "verified_on": "2026-12-08",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "openai": "3.66.0"
+  },
+  "stub": "evidence/stubs/prompt-engineering-techniques.py",
+  "code_blocks": {
+    "total": 11,
+    "executed": 11,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

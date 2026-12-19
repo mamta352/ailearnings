@@ -5414,7 +5414,7 @@ print(response["message"]["content"])`}</pre>
             {[
               ["/blog/open-source-llms-guide/","Open Source LLMs Guide"],
               ["/best-ai-tools-for-developers/","Best AI Tools"],
-              ["/blog/langchain-rag-tutorial/","LangChain RAG Tutorial"],
+              ["/blog/build-rag-app/","RAG Tutorial: Build a RAG App"],
               ["/projects/","AI Projects"],
             ].map(([href, label]) => (
               <a key={href} href={href} className="inline-flex items-center bg-gray-800/60 hover:bg-gray-700/60 border border-white/8 text-gray-300 hover:text-white text-xs px-3 py-1.5 rounded-full transition-colors">{label} →</a>
@@ -5459,7 +5459,7 @@ print(response["message"]["content"])`}</pre>
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">LangChain Tutorial: Build LLM Apps in Python</h1>
             <p className="text-gray-400 text-lg leading-relaxed mb-6">LangChain is the most popular framework for building LLM applications — RAG pipelines, agents, chatbots, and more. This tutorial covers the core concepts and walks you through building a complete RAG app.</p>
             <div className="flex flex-wrap gap-3">
-              <a href="/blog/langchain-rag-tutorial/" className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">Full RAG Tutorial →</a>
+              <a href="/blog/build-rag-app/" className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition-all">Full RAG Tutorial →</a>
               <a href="/projects/" className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-medium px-5 py-2.5 rounded-xl border border-white/8 transition-all">AI Projects →</a>
             </div>
           </div>
@@ -5697,7 +5697,7 @@ print(answer)`}</pre>
 
           <div className="mb-8 flex flex-wrap gap-2">
             {[
-              ["/blog/langchain-rag-tutorial/","LangChain RAG Tutorial"],
+              ["/blog/build-rag-app/","RAG Tutorial: Build a RAG App"],
               ["/blog/vector-database-guide/","Vector Database Guide"],
               ["/best-ai-tools-for-developers/","Best AI Tools"],
               ["/ollama-local-llm-guide/","Ollama Guide"],
@@ -5710,7 +5710,7 @@ print(answer)`}</pre>
           <div className="bg-teal-600/10 border border-teal-500/30 rounded-xl p-6 text-center">
             <p className="text-white font-bold text-lg mb-2">Ready to build your first RAG app?</p>
             <p className="text-gray-400 text-sm mb-5">Follow our full step-by-step LangChain RAG tutorial — from document loading to a working Q&A chatbot.</p>
-            <a href="/blog/langchain-rag-tutorial/" className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-bold px-6 py-3 rounded-xl transition-all">Read the Full Tutorial →</a>
+            <a href="/blog/build-rag-app/" className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-500 text-white font-bold px-6 py-3 rounded-xl transition-all">Read the Full Tutorial →</a>
           </div>
         </div>
       );

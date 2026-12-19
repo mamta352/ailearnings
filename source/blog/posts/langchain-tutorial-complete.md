@@ -373,6 +373,6 @@ LangChain: broader ecosystem, better for agents and custom pipelines. LlamaIndex
 
 ## What to Learn Next
 
-- **RAG with LangChain** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **RAG with LangChain** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **Agents** → [AI Agent Fundamentals](/blog/ai-agent-fundamentals/)
 - **Full AI roadmap** → [AI Roadmap for Developers](/blog/ai-roadmap-for-developers/)

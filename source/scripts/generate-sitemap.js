@@ -10,6 +10,7 @@ const fs   = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const { frontmatterCanonical, resolveCanonical } = require('./lib/canonical');
+const { STUB_MARKER } = require('./lib/site');
 const { PAGES: LANDING_PAGES } = require('./generate-static');
 
 const ROOT    = path.resolve(__dirname, '../..');
@@ -99,6 +100,7 @@ const staticPages = [
   urlEntry(`${BASE}/paths/`,                TODAY, 'monthly', '0.8'),
   urlEntry(`${BASE}/roadmap/`,              TODAY, 'monthly', '0.8'),
   urlEntry(`${BASE}/ai-engineering-roadmap/`, TODAY, 'monthly', '0.7'),
+  urlEntry(`${BASE}/about/`,               TODAY, 'monthly', '0.5'),
 ];
 const listedPages = new Set(staticPages.map(e => e.match(/<loc>([^<]+)/)[1]));
 const sitemapLocs = new Set(['sitemap-blog.xml', 'sitemap-guides.xml', 'sitemap-projects.xml']
@@ -107,7 +109,9 @@ for (const page of LANDING_PAGES) {
   const loc = page.canonical;
   if (listedPages.has(loc) || sitemapLocs.has(loc)) continue;
   const html = path.join(ROOT, loc.slice(BASE.length), 'index.html');
-  if (!fs.existsSync(html) || /<meta name="robots" content="noindex/i.test(fs.readFileSync(html, 'utf8'))) continue;
+  if (!fs.existsSync(html)) continue;
+  const landingHtml = fs.readFileSync(html, 'utf8');
+  if (/<meta name="robots" content="noindex/i.test(landingHtml) || landingHtml.includes(STUB_MARKER)) continue;
   staticPages.push(urlEntry(loc, getFileLastmod(html), 'monthly', '0.8'));
   listedPages.add(loc);
 }
@@ -115,6 +119,16 @@ for (const f of pathsFiles) {
   const slug    = f.replace('.md', '');
   const lastmod = getLastmod(path.join(pathsDir, f));
   staticPages.push(urlEntry(`${BASE}/paths/${slug}/`, lastmod, 'monthly', '0.7'));
+}
+const modulesDir = path.join(__dirname, '../modules');
+const moduleDirs = fs.existsSync(modulesDir)
+  ? fs.readdirSync(modulesDir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
+  : [];
+for (const pathSlug of moduleDirs) {
+  for (const f of fs.readdirSync(path.join(modulesDir, pathSlug)).filter(x => x.endsWith('.md')).sort()) {
+    const slug = f.replace('.md', '');
+    staticPages.push(urlEntry(`${BASE}/paths/${pathSlug}/${slug}/`, getLastmod(path.join(modulesDir, pathSlug, f)), 'monthly', '0.7'));
+  }
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap-pages.xml'), wrap(staticPages));
 console.log(`✓ sitemap-pages.xml — ${staticPages.length} URLs`);

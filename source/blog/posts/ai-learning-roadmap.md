@@ -63,7 +63,7 @@ Work through phases in order. Each phase typically takes two to four weeks of co
 
 **Resources:**
 - [How large language models work](/blog/how-llms-work/)
-- [Prompt engineering guide](/blog/prompt-engineering-guide/)
+- [Prompt engineering guide](/blog/prompt-engineering-techniques/)
 - [OpenAI Python client guide](/blog/openai-python-client-guide/)
 
 **Milestone:** Build a command-line tool that answers questions using the OpenAI API, with a custom system prompt and structured JSON output. It should handle edge cases like empty inputs and API errors gracefully.
@@ -260,5 +260,5 @@ When you have completed the Phase 3 and Phase 4 milestones, you have the core sk
 ## What to Learn Next
 
 - [How Large Language Models Work](/blog/how-llms-work/) — start here for Phase 1
-- [Prompt Engineering Guide](/blog/prompt-engineering-guide/) — the core skill of Phase 1
+- [Prompt Engineering Guide](/blog/prompt-engineering-techniques/) — the core skill of Phase 1
 - [AI Roadmap for Developers](/blog/ai-roadmap-for-developers/) — a more detailed breakdown of the full AI engineering path

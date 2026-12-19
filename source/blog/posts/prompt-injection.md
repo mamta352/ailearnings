@@ -347,7 +347,6 @@ Scope permissions to the minimum required for the task. Log every action taken. 
 ## What to Learn Next
 
 - [System Prompts: How to Control LLM Behavior](/blog/system-prompts-guide/) — design system prompts that are harder to override with injected instructions
-- [Prompt Engineering Best Practices](/blog/prompt-engineering-best-practices/) — production-grade prompt design including input handling and output validation
+- [Prompt Engineering Best Practices](/blog/prompt-engineering-techniques/) — production-grade prompt design including input handling and output validation
 - [Advanced Prompt Engineering](/blog/advanced-prompt-engineering/) — ReAct agents and tool-augmented patterns that need injection-aware design
-- [Prompt Engineering Mistakes](/blog/prompt-engineering-mistakes/) — common errors that create security and reliability gaps
 - [Prompt Templates for AI Applications](/blog/prompt-templates/) — structure prompts so user content is always cleanly separated from instructions

@@ -85,7 +85,7 @@ Each phase has a clear goal, key topics, practical resources, and a project mile
 
 **Resources:**
 - [DeepLearning.AI: Prompt Engineering for Developers](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — free, 1.5 hours
-- [Prompt Engineering Guide](/blog/prompt-engineering-guide/) — covers all the techniques developers actually use
+- [Prompt Engineering Guide](/blog/prompt-engineering-techniques/) — covers all the techniques developers actually use
 
 **Project:** Build a CLI tool powered by an LLM API — a code reviewer, document summarizer, or Q&A bot. Something you would actually use.
 
@@ -246,5 +246,5 @@ Phase 3 (Prompt Engineering and LLM APIs) is the highest-leverage starting point
 ## What to Learn Next
 
 - [How Large Language Models Work](/blog/how-llms-work/) — start here for Phase 1
-- [Prompt Engineering Guide](/blog/prompt-engineering-guide/) — the core skill of Phase 3
+- [Prompt Engineering Guide](/blog/prompt-engineering-techniques/) — the core skill of Phase 3
 - [RAG Explained](/blog/rag-explained/) — the architecture behind Phase 4

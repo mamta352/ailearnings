@@ -281,6 +281,6 @@ Set the LLM timeout to 30 seconds for synchronous calls. For streaming responses
 
 - [Build an AI App: Full Stack LLM App from Zero](/blog/build-ai-app/)
 - [Deploy AI Apps: From Localhost to Production](/blog/deploying-ai-applications/)
-- [RAG System Architecture: Patterns for Retrieval Systems](/blog/rag-system-architecture/)
+- [RAG System Architecture: Patterns for Retrieval Systems](/blog/rag-architecture-guide/)
 - [LangChain Complete Tutorial: LCEL and Chains](/blog/langchain-tutorial-complete/)
 - [Production RAG: Fix What Breaks After the Demo](/blog/production-rag/)

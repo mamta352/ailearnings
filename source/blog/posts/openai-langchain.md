@@ -443,6 +443,5 @@ Use `RunnableParallel` when two or more steps do not depend on each other's outp
 
 - [LangChain Tutorial](/blog/langchain-tutorial/)
 - [Build a RAG App with LangChain](/blog/build-rag-app/)
-- [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
 - [OpenAI API Tutorial](/blog/openai-api-tutorial/)
 - [LLM Function Calling: Build Tool-Using AI Apps](/blog/llm-function-calling/)

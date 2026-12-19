@@ -308,7 +308,7 @@ Build a test set of 30–50 queries with labeled relevant documents. Measure pre
 
 ## What to Learn Next
 
-- **Full RAG pipeline** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **Full RAG pipeline** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **RAG architecture deep dive** → [RAG Architecture Guide](/blog/rag-architecture-guide/)
 - **Chunking for better retrieval** → [Document Chunking Strategies](/blog/document-chunking-strategies/)
 - **Vector search vs keyword search** → [Vector vs Keyword Search](/blog/vector-vs-keyword-search/)

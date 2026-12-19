@@ -1,0 +1,27 @@
+{
+  "slug": "production-rag",
+  "verified_on": "2026-12-08",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "langchain-chroma": "1.2.0",
+    "langchain-community": "0.4.2",
+    "langchain-openai": "1.8.8",
+    "langchain-text-splitters": "1.2.0",
+    "tiktoken": "0.14.0"
+  },
+  "stub": null,
+  "code_blocks": {
+    "total": 4,
+    "executed": 3,
+    "skipped": 1,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": [
+    {
+      "line": 52,
+      "status": "skipped",
+      "reason": "needs OPENAI_API_KEY, a Redis server and an indexed document set"
+    }
+  ]
+}

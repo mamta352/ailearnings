@@ -1,0 +1,20 @@
+{
+  "slug": "rag-ingestion",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "langchain-chroma": "1.2.0",
+    "langchain-community": "0.4.2",
+    "langchain-openai": "1.8.9",
+    "langchain-text-splitters": "1.2.0"
+  },
+  "stub": "evidence/stubs/rag-ingestion.py",
+  "code_blocks": {
+    "total": 2,
+    "executed": 2,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

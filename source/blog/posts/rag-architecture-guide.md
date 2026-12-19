@@ -1,12 +1,12 @@
 ---
 title: "RAG Architecture: Design Pipelines That Stay Grounded (2026)"
-description: "Most RAG architectures hallucinate at scale. Design one that does not — chunking, embedding selection, vector store setup."
+description: "Design a RAG pipeline that stays grounded: architecture variants, query rewriting, reranking, context compression, ordering, and evaluation, with code."
 date: "2026-03-15"
 slug: "rag-architecture-guide"
-keywords: ["retrieval augmented generation", "rag architecture", "rag systems", "rag pipeline", "vector database", "llm retrieval", "langchain rag", "production rag"]
+keywords: ["retrieval augmented generation", "rag architecture", "rag system architecture", "rag systems", "rag pipeline", "advanced rag", "reranking rag", "query rewriting", "context window optimization", "context compression rag", "vector database", "llm retrieval", "langchain rag", "production rag"]
 author: "Mamta Chauhan"
 authorTitle: "Content Creator and AI Enthusiast"
-updatedAt: "2026-03-15"
+updatedAt: "2026-12-08"
 ---
 
 # RAG Architecture Guide for AI Developers
@@ -16,6 +16,9 @@ Your product ships a customer-facing chatbot backed by GPT-4o. A user asks a que
 Fine-tuning is not the answer here. Fine-tuning teaches a model new patterns of reasoning or domain-specific language. It does not reliably inject specific facts that can be retrieved and cited on demand. Retrieval-Augmented Generation — RAG — is the pattern that solves this. At query time, relevant documents are fetched from a knowledge base and inserted into the model's context window. The model generates an answer grounded in that retrieved content, not in its training data.
 
 This guide covers the full RAG architecture: the components, the data flow, the design decisions that matter in production, and the common failure modes that trip up teams that are building their first serious RAG system.
+
+
+**Tested with:** Python 3.13, `langchain` 1.5.2, `langchain-classic` 1.1.0, `langchain-community` 0.4.2, `langchain-chroma` 1.2.0, `langchain-text-splitters` 1.2.0, run on 2026-12-08. The code was executed with fake embeddings and a fake chat model, and a stand-in cross-encoder, so imports and pipeline wiring are verified. The OpenAI calls and the Hugging Face cross-encoder model download were not run.
 
 ---
 
@@ -67,7 +70,7 @@ One thing many developers overlook is that semantic similarity and relevance are
 
 ### The Generation Step in Detail
 
-The retrieved chunks are injected into a prompt template as context. The LLM is instructed to answer based only on that context. The critical word is "only." Without explicit grounding instructions, GPT-4o will seamlessly blend retrieved content with its training-data knowledge. For factual Q&A applications, this produces confident hallucinations that are hard to detect.
+The retrieved chunks are injected into a prompt template as context. The LLM is instructed to answer based only on that context. The critical word is "only." Without explicit grounding instructions, GPT-4o will blend retrieved content with its training-data knowledge. For factual Q&A applications, this produces confident hallucinations that are hard to detect.
 
 ---
 
@@ -80,7 +83,7 @@ This is a complete RAG pipeline using LangChain, OpenAI embeddings, and ChromaDB
 
 import os
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
@@ -288,6 +291,142 @@ A poorly written grounding prompt is the most common reason RAG systems produce 
 
 ---
 
+## Query Transformation: Fix the Question Before Retrieval
+
+Naive RAG embeds the user's raw words. Real questions are short, ambiguous or phrased differently from your documents, so the nearest vectors are often the wrong ones. Three transformations help, and each costs one extra LLM call per question.
+
+| Technique | Use it when | Extra cost |
+|---|---|---|
+| Query rewriting | Questions are vague or depend on chat history | 1 LLM call |
+| Multi-query | One phrasing misses relevant chunks | 1 LLM call plus N searches |
+| Step-back | Specific questions need background to answer | 1 LLM call plus 1 search |
+
+**Rewriting** turns "how do I set up auth?" into a specific, retrieval-friendly question. For follow-up questions in a conversation, rewrite with the chat history; the working code is in [Build a RAG App](/blog/build-rag-app/) (Step 6).
+
+**Multi-query** generates several phrasings, retrieves for each, and merges the unique results:
+
+```python
+# pip install langchain-classic
+from langchain_classic.retrievers.multi_query import MultiQueryRetriever
+
+multi_query_retriever = MultiQueryRetriever.from_llm(retriever=retriever, llm=llm)
+docs = multi_query_retriever.invoke("Tell me about rate limits")   # several searches, merged and de-duplicated
+```
+
+**Step-back** asks a more general question first, so the retriever also finds background material:
+
+```python
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+
+step_back_prompt = ChatPromptTemplate.from_template(
+    "Rewrite the specific question below as a more general question that would "
+    "retrieve the background needed to answer it. Return only the question.\n\n"
+    "Specific question: {question}"
+)
+step_back_chain = step_back_prompt | llm | StrOutputParser()
+
+
+def retrieve_with_step_back(question: str, retriever) -> list:
+    general_question = step_back_chain.invoke({"question": question})
+    merged, seen = [], set()
+    for doc in retriever.invoke(question) + retriever.invoke(general_question):
+        if doc.page_content not in seen:
+            seen.add(doc.page_content)
+            merged.append(doc)
+    return merged
+```
+
+Always compare against plain retrieval on your own test questions. A transformation that adds latency and cost without raising the hit rate should be removed.
+
+---
+
+## Post-Retrieval: Rerank, Filter, Order and Compress
+
+Vector similarity is a coarse signal, and a long context hides information. These steps run after retrieval; each is optional and should earn its place with a measured improvement.
+
+The snippets in this and the previous section use the `vectorstore`, `embeddings`, `llm`, `retriever` and `format_docs` objects built in [Build a RAG App](/blog/build-rag-app/); substitute your own.
+
+**Retrieve wide, then narrow.** Fetch a large candidate pool (for example 20), then keep only the best few.
+
+```python
+# pip install sentence-transformers langchain-classic
+from langchain_classic.retrievers import ContextualCompressionRetriever
+from langchain_classic.retrievers.document_compressors import CrossEncoderReranker
+from langchain_community.cross_encoders import HuggingFaceCrossEncoder
+
+base_retriever = vectorstore.as_retriever(search_kwargs={"k": 20})
+
+reranker = CrossEncoderReranker(
+    model=HuggingFaceCrossEncoder(model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"),
+    top_n=5,
+)
+reranking_retriever = ContextualCompressionRetriever(
+    base_compressor=reranker,
+    base_retriever=base_retriever,
+)
+top_chunks = reranking_retriever.invoke("What is the penalty for late payment?")
+```
+
+A cross-encoder reads the question and each chunk together, so it is more precise than comparing two separate embeddings, and slower. That is why it runs only on the 20 candidates, not on the whole index. The first run downloads the model.
+
+**Filter cheaply by similarity.** `EmbeddingsFilter` drops chunks that are not close enough to the question, with no LLM call. Calibrate the threshold on your own data; the right value depends on the embedding model.
+
+```python
+from langchain_classic.retrievers.document_compressors import (
+    DocumentCompressorPipeline,
+    EmbeddingsFilter,
+)
+
+embeddings_filter = EmbeddingsFilter(embeddings=embeddings, similarity_threshold=0.5)
+
+pipeline = DocumentCompressorPipeline(transformers=[embeddings_filter, reranker])
+pipeline_retriever = ContextualCompressionRetriever(
+    base_compressor=pipeline,
+    base_retriever=base_retriever,
+)
+```
+
+**Compress with an LLM only when the context budget is tight.** `LLMChainExtractor` keeps just the sentences relevant to the question, but it makes one LLM call per chunk. Reranking usually gives a better quality-to-cost trade-off.
+
+```python
+from langchain_classic.retrievers.document_compressors import LLMChainExtractor
+
+compression_retriever = ContextualCompressionRetriever(
+    base_compressor=LLMChainExtractor.from_llm(llm),
+    base_retriever=base_retriever,
+)
+```
+
+**Order the context for attention.** Language models tend to use information at the start and end of a long context better than the middle (Liu et al., 2023, ["Lost in the Middle"](https://arxiv.org/abs/2307.03172)). LangChain ships a transformer that places the strongest chunks at both ends:
+
+```python
+from langchain_community.document_transformers import LongContextReorder
+
+reordered_chunks = LongContextReorder().transform_documents(top_chunks)
+context = format_docs(reordered_chunks)   # same formatter as in the implementation above
+```
+
+Apply these in a fixed order: widen the pool, filter, rerank, reorder, then cap the context to a token budget. Change one step at a time and re-run your retrieval hit rate, or you will not know which step helped.
+
+---
+
+## Evaluating the Architecture
+
+Pick a small set of questions with the source each answer must come from, and measure how often retrieval returns it. Re-run it after every change to chunk size, embedding model, retriever or any step above. The code, and why the expected source must match `metadata["source"]` exactly, is in [Build a RAG App](/blog/build-rag-app/). For faithfulness and context precision, see [RAG Evaluation](/blog/rag-evaluation/).
+
+## Troubleshooting
+
+| Symptom | Likely cause | Try |
+|---|---|---|
+| All chunks come from one document | Plain top-k returns near-duplicates | MMR retrieval or a metadata filter |
+| Model answers despite weak context | Grounding prompt too soft, or irrelevant chunks reach the prompt | Stricter prompt, similarity filter, test with out-of-scope questions |
+| Right chunk retrieved but ranked low | Coarse vector score | Retrieve wider, then rerank |
+| Right chunk never retrieved | Chunking, embedding model or query phrasing | Smaller chunks, hybrid search, query rewriting, multi-query |
+| Slow answers | Sequential steps and extra LLM calls | Drop techniques that do not raise the hit rate, cache embeddings, stream the answer |
+
+---
+
 ## Best Practices
 
 **Decouple indexing from serving.** Run the indexing pipeline as a separate batch job, not as part of the query path. Load the persisted vector store at service startup. Mixing these paths is a reliability anti-pattern.
@@ -314,7 +453,7 @@ A poorly written grounding prompt is the most common reason RAG systems produce 
 
 **Ignoring chunk metadata.** Chunks without metadata cannot be filtered, cannot be cited with precision, and cannot be removed from the index when documents are updated. Metadata is not optional.
 
-**No reranking step.** Vector similarity scores are a coarse signal. A cross-encoder reranker (running on the retrieved candidate set) dramatically improves precision. Teams that skip reranking often see 15–25% improvement in answer quality when they add it.
+**No reranking step.** Vector similarity scores are a coarse signal. A cross-encoder reranker (running on the retrieved candidate set) usually improves precision noticeably. Measure it on your own questions with the retrieval hit rate from [Build a RAG App](/blog/build-rag-app/) before and after; the gain depends on your documents and embedding model.
 
 **Context stuffing.** Retrieving 10 chunks to "improve coverage" often degrades answer quality. The LLM context window has limited effective attention. Four to six well-chosen chunks typically outperforms ten mediocre ones.
 
@@ -355,7 +494,7 @@ This is one of the most important cases to test explicitly. With a proper ground
 - Use LCEL chains (`prompt | llm | StrOutputParser()`) — not deprecated `RetrievalQA.from_chain_type()`
 - The grounding prompt's "answer ONLY from context" instruction determines whether the system stays faithful — test out-of-scope queries before launch
 - Use MMR retrieval to prevent returning five near-duplicate chunks from the same paragraph
-- Add a cross-encoder reranker — teams that skip this see 15–25% improvement when they add it
+- Add a cross-encoder reranker once the retrieval hit rate shows the right chunk is retrieved but ranked too low
 - Log every retrieval (query, chunk IDs, scores, answer) from day one — it is your primary debugging surface
 - Version your embedding model — switching models requires re-indexing the entire document corpus
 
@@ -363,7 +502,6 @@ This is one of the most important cases to test explicitly. With a proper ground
 
 ## What to Learn Next
 
-- **Build a complete RAG pipeline** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **Build a complete RAG pipeline** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **Measure faithfulness and relevancy** → [RAG Evaluation with RAGAS](/blog/rag-evaluation/)
 - **Add hybrid retrieval (BM25 + vector)** → [Hybrid Search RAG](/blog/hybrid-search-rag/)
-- **Optimize context window usage** → [Context Window RAG](/blog/context-window-rag/)

@@ -1,0 +1,15 @@
+{
+  "slug": "rag-measuring",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {},
+  "stub": "evidence/stubs/rag-measuring.py",
+  "code_blocks": {
+    "total": 1,
+    "executed": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

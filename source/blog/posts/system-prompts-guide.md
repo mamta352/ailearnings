@@ -315,5 +315,4 @@ Put stable operating rules in the system prompt and task-specific context in the
 - [Prompt Templates for AI Applications](/blog/prompt-templates/) — structure and version your system prompts as engineering artifacts with a registry
 - [Prompt Injection Attacks and How to Prevent Them](/blog/prompt-injection/) — understand the attacks your system prompt defenses need to withstand
 - [Role Prompting Explained](/blog/role-prompting/) — design the persona section of your system prompt with specificity that shifts output quality
-- [Prompt Engineering Best Practices](/blog/prompt-engineering-best-practices/) — evaluate, version, and monitor system prompts in production
-- [Prompt Engineering Mistakes](/blog/prompt-engineering-mistakes/) — common system prompt design errors and how to fix them
+- [Prompt Engineering Best Practices](/blog/prompt-engineering-techniques/) — evaluate, version, and monitor system prompts in production

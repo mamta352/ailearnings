@@ -267,5 +267,3 @@ Use role prompting when the domain framing genuinely changes what a good answer 
 - [System Prompts: How to Control LLM Behavior](/blog/system-prompts-guide/) — combine role definitions with behavioral constraints and scope rules in a complete system prompt
 - [Prompt Engineering Techniques](/blog/prompt-engineering-techniques/) — the full catalog of prompting methods including role prompting and beyond
 - [Few-Shot Prompting Explained](/blog/few-shot-prompting-explained/) — pair role definitions with examples for the strongest format and style control
-- [Prompt Engineering Examples](/blog/prompt-engineering-examples/) — see role prompting applied to classification, code review, and summarization use cases
-- [Prompt Engineering Best Practices](/blog/prompt-engineering-best-practices/) — version and test your role definitions as engineering artifacts

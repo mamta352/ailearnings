@@ -1,12 +1,12 @@
 ---
 title: "Text Chunking for RAG: Stop Losing Context in Splits (2026)"
-description: "Bad chunks ruin good retrieval. Compare fixed, semantic, and hierarchical chunking — with LangChain splitter benchmarks and chunk size test code."
+description: "Bad chunks ruin good retrieval. Compare fixed, token, sentence, semantic and parent-child chunking, split Markdown by headers, and test chunk size."
 date: "2026-03-10"
 slug: "document-chunking-strategies"
 author: "Mamta Chauhan"
 level: "intermediate"
 time: "14"
-keywords: ["document chunking RAG", "text chunking strategies", "RAG chunking", "chunk size for RAG", "langchain text splitter", "semantic chunking", "hierarchical chunking"]
+keywords: ["document chunking RAG", "text chunking strategies", "RAG chunking", "rag chunking strategies", "chunking strategies for rag", "chunk size for RAG", "langchain text splitter", "semantic chunking", "hierarchical chunking"]
 ---
 
 You built a RAG pipeline, loaded your documents, and the retrieval still returns garbage. The LLM hallucinates or gives partial answers. You tune the prompt. Same result.
@@ -16,6 +16,9 @@ The problem is almost always the chunks.
 Chunking is the most impactful and least discussed part of RAG. A bad split cuts a sentence in half. A too-large chunk buries the relevant sentence under irrelevant context. A too-small chunk retrieves the answer but strips the explanation the LLM needs to respond correctly.
 
 This guide covers five chunking strategies, when to use each, a decision framework, and code to benchmark them against your own documents.
+
+
+**Tested with:** Python 3.13, `langchain-text-splitters` 1.2.0, `langchain-classic` 1.1.0, `langchain-core` 1.9.2, run on 2026-12-13. 3 of the 14 Python blocks ran. The other 11 are marked in the source as not run: some need OpenAI access, a sample PDF or extra packages (`spacy`, `nltk`, `langchain-experimental`), and some are snippets that use variables from your own code. Treat those as starting points and test them on your documents.
 
 ---
 
@@ -37,13 +40,15 @@ The goal: **chunks that are semantically self-contained and as compact as possib
 
 ## Strategy Comparison at a Glance
 
-| Strategy | Quality | Speed | Cost | Best For |
-|---|---|---|---|---|
-| Fixed-size (char) | Baseline | Fast | Free | Simple prose, baseline testing |
-| Token-based | Baseline | Fast | Free | Strict token-budget pipelines |
-| Sentence-level | Good | Fast | Free | FAQs, news, support docs |
-| Semantic | Best | Slow | Paid (embeddings) | Long docs with topic shifts |
-| Parent-child | Best | Medium | Free | Tech docs, high-precision recall |
+These describe how each strategy works, not how well it performs. Which one retrieves best depends on your documents, so measure it (see "Benchmarking Your Chunking Strategy").
+
+| Strategy | Where it cuts | Extra cost | Typical fit |
+|---|---|---|---|
+| Fixed-size (char) | At a character count, preferring paragraph and sentence breaks | None | Simple prose, a baseline to compare against |
+| Token-based | At a token count | Needs a tokenizer | Pipelines with a strict token budget |
+| Sentence-level | On sentence boundaries | A sentence tokenizer (spaCy or NLTK) | FAQs, news, support text |
+| Semantic | Where the topic changes between sentences | An embedding call per sentence | Long documents that drift between topics |
+| Parent-child | Small chunks are searched, larger parents are returned | A second store for the parents | Technical docs where a small match needs its surrounding section |
 
 ---
 
@@ -51,8 +56,9 @@ The goal: **chunks that are semantically self-contained and as compact as possib
 
 Split by character or token count with overlap. The simplest strategy and a reliable baseline.
 
+<!-- no-run: snippet: uses a text variable defined elsewhere -->
 ```python
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # RecursiveCharacterTextSplitter tries delimiters in order:
 # \n\n → \n → . → space → ""
@@ -92,9 +98,10 @@ LLMs operate on tokens, not characters. One token is roughly 4 characters for En
 pip install tiktoken langchain-openai
 ```
 
+<!-- no-run: snippet: uses a document object loaded elsewhere -->
 ```python
 import tiktoken
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def chunk_by_tokens(
     text: str,
@@ -135,6 +142,7 @@ pip install spacy
 python -m spacy download en_core_web_sm
 ```
 
+<!-- no-run: needs the spacy package and a language model, not installed in the test environment -->
 ```python
 import spacy
 
@@ -163,6 +171,7 @@ chunks = chunk_by_sentences(article_text, sentences_per_chunk=5, overlap_sentenc
 
 **Simpler alternative using NLTK:**
 
+<!-- no-run: needs the nltk package and its sentence data, not installed in the test environment -->
 ```python
 import nltk
 nltk.download("punkt_tab", quiet=True)
@@ -185,6 +194,7 @@ Split where meaning changes, not where character count hits a limit. Uses embedd
 pip install langchain-experimental langchain-openai
 ```
 
+<!-- no-run: needs the langchain-experimental package, not installed in the test environment -->
 ```python
 from langchain_experimental.text_splitter import SemanticChunker
 from langchain_openai import OpenAIEmbeddings
@@ -224,11 +234,12 @@ for i, c in enumerate(chunks[:3]):
 
 Store small child chunks in the vector index for precise retrieval, but return the larger parent chunk to the LLM for rich context. Best of both worlds.
 
+<!-- no-run: needs OPENAI_API_KEY to create embeddings -->
 ```python
-from langchain.retrievers import ParentDocumentRetriever
-from langchain.storage import InMemoryStore
+from langchain_classic.retrievers import ParentDocumentRetriever
+from langchain_classic.storage import InMemoryStore
 from langchain_chroma import Chroma
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 
 # Child: small, precise for matching
@@ -264,6 +275,7 @@ for r in results:
 
 **Full RAG chain with parent-child retriever:**
 
+<!-- no-run: needs OPENAI_API_KEY to call a chat model -->
 ```python
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -301,8 +313,9 @@ print(answer)
 
 Use language-aware splitters that respect function and class boundaries:
 
+<!-- no-run: snippet: uses source code held in your own variable -->
 ```python
-from langchain.text_splitter import Language, RecursiveCharacterTextSplitter
+from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
 
 python_splitter = RecursiveCharacterTextSplitter.from_language(
     language=Language.PYTHON,
@@ -323,6 +336,7 @@ python_chunks = python_splitter.split_text(python_source_code)
 
 PDFs often produce garbled text with hyphenated line breaks and multiple blank lines. Clean before chunking:
 
+<!-- no-run: needs a real PDF named document.pdf -->
 ```python
 from langchain_community.document_loaders import PyPDFLoader
 import re
@@ -363,6 +377,73 @@ def extract_tables_as_markdown(pdf_path: str) -> list[str]:
     return tables_md
 ```
 
+### Markdown and HTML: split on the headers
+
+If the source already has structure, use it. A header-aware splitter cuts at headings and records which section each chunk came from in its metadata, so you can cite and filter by section. Then apply a size-limited splitter to anything still too long.
+
+```python
+from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
+
+markdown_text = """# Getting Started
+## Installation
+Run pip install mypackage to install it.
+
+## Configuration
+Set your API key in the environment.
+
+# API Reference
+## Endpoints
+The API has three endpoints.
+"""
+
+header_splitter = MarkdownHeaderTextSplitter(
+    headers_to_split_on=[("#", "h1"), ("##", "h2"), ("###", "h3")],
+    strip_headers=False,   # keep the heading text inside the chunk
+)
+size_splitter = RecursiveCharacterTextSplitter(chunk_size=512, chunk_overlap=64)
+
+header_docs = header_splitter.split_text(markdown_text)   # Documents with {"h1": ..., "h2": ...} metadata
+chunks = size_splitter.split_documents(header_docs)       # keeps that metadata on every sub-chunk
+
+for chunk in chunks:
+    print(chunk.metadata, "|", chunk.page_content[:50])
+```
+
+Call `split_documents` on the second splitter, not `split_text` on each page content: `split_text` returns plain strings and drops the heading metadata you just created.
+
+`HTMLHeaderTextSplitter` does the same for HTML with tags `h1` to `h3`, and `PythonCodeTextSplitter` (or `RecursiveCharacterTextSplitter.from_language`, shown above) keeps functions and classes together in source code.
+
+### Check your chunks before you embed them
+
+Embedding is the step that costs money, so look at the chunks first. This check needs no API.
+
+```python
+from statistics import mean, pstdev
+
+
+def chunk_report(chunks: list, tiny_below: int = 100, huge_above: int = 1500) -> dict:
+    """Size statistics for a list of LangChain Documents. Thresholds are yours to set."""
+    if not chunks:
+        raise ValueError("No chunks to report on")
+    sizes = [len(c.page_content) for c in chunks]
+    return {
+        "count": len(sizes),
+        "min_chars": min(sizes),
+        "avg_chars": round(mean(sizes)),
+        "max_chars": max(sizes),
+        "std_chars": round(pstdev(sizes), 1),
+        "tiny_chunks": sum(s < tiny_below for s in sizes),
+        "huge_chunks": sum(s > huge_above for s in sizes),
+    }
+
+
+print(chunk_report(chunks))
+```
+
+Many tiny chunks usually mean headings or list items were cut off from their text. Chunks far above your `chunk_size` mean a separator never matched. Neither is proof of poor retrieval, so confirm with the benchmark below.
+
+There is no single best chunk size. This guide starts at 512 characters with 64 overlap because it is a common, easy-to-explain default, then compares alternatives with the benchmark on your own questions.
+
 ---
 
 ## Choosing a Strategy: Decision Framework
@@ -386,6 +467,7 @@ For any strategy: does retrieval precision need to be very high?
 
 Before choosing a production strategy, measure how well each one retrieves relevant content for your actual queries:
 
+<!-- no-run: needs OPENAI_API_KEY to call an embedding model -->
 ```python
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
@@ -462,8 +544,9 @@ Semantic chunking calls the embedding API once per sentence. For a 50-page docum
 **6. Skipping metadata.**
 Chunks without source metadata are useless for citations and debugging. Always preserve `source`, `page`, `section`, and `chunk_index` as metadata.
 
+<!-- no-run: snippet: uses a page loop variable defined elsewhere in your own loader -->
 ```python
-from langchain.schema import Document
+from langchain_core.documents import Document
 
 # Always attach metadata to chunks
 doc_chunks = [
@@ -491,7 +574,7 @@ Start with `RecursiveCharacterTextSplitter` at 512 characters with 64-character 
 Yes, for fixed and token-based strategies. Use 10–20% of chunk size. Overlap prevents the case where a key sentence spans two chunks and appears in neither. Semantic and sentence-level chunking handle this naturally.
 
 **Is semantic chunking worth the extra cost?**
-For documents where topics shift gradually (reports, textbooks, research papers), yes — it typically improves recall by 15–30% compared to fixed-size. For uniform prose (news, FAQs), the improvement is smaller and may not justify the cost.
+For documents where topics shift gradually (reports, textbooks, research papers), yes — it can raise recall over fixed-size chunks, but we have not measured how much on your documents, and nor has this guide. For uniform prose (news, FAQs) the difference is usually small, and semantic chunking costs an embedding call per sentence. Run the benchmark below on your own queries before paying for it.
 
 **How many chunks should I retrieve (top-k)?**
 Start with k=3 to k=5. More chunks give the LLM more context but increase token cost and can dilute the answer if irrelevant chunks are included. Use your benchmark to find the sweet spot.
@@ -509,7 +592,7 @@ Use `spacy` with the appropriate language model for sentence-level chunking. For
 
 ## Key Takeaways
 
-- Chunking is the single highest-leverage optimization in a RAG pipeline — fix this before tuning prompts or switching models
+- Chunking is the single highest-impact optimization in a RAG pipeline — fix this before tuning prompts or switching models
 - Start with `RecursiveCharacterTextSplitter` at 512 chars / 64 overlap; benchmark before changing
 - Use token-based chunking when you need strict token budgets for the LLM context window
 - Use sentence-level chunking for FAQ, news, and support content where sentences carry discrete meaning
@@ -524,7 +607,7 @@ Use `spacy` with the appropriate language model for sentence-level chunking. For
 
 ## What to Learn Next
 
-- **Build a full RAG pipeline** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **Build a full RAG pipeline** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **Evaluate your RAG pipeline** → [RAG Evaluation with RAGAS](/blog/rag-evaluation/)
 - **Vector databases for storing chunks** → [Vector Database Guide](/blog/vector-database-guide/)
 - **Hybrid search (BM25 + semantic)** → [Hybrid Search RAG](/blog/hybrid-search-rag/)

@@ -1,0 +1,74 @@
+{
+  "slug": "document-chunking-strategies",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "langchain-text-splitters": "1.2.0",
+    "pdfplumber": "0.11.9"
+  },
+  "stub": null,
+  "code_blocks": {
+    "total": 14,
+    "executed": 3,
+    "skipped": 11,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": [
+    {
+      "line": 60,
+      "status": "skipped",
+      "reason": "snippet: uses a text variable defined elsewhere"
+    },
+    {
+      "line": 102,
+      "status": "skipped",
+      "reason": "snippet: uses a document object loaded elsewhere"
+    },
+    {
+      "line": 146,
+      "status": "skipped",
+      "reason": "needs the spacy package and a language model, not installed in the test environment"
+    },
+    {
+      "line": 175,
+      "status": "skipped",
+      "reason": "needs the nltk package and its sentence data, not installed in the test environment"
+    },
+    {
+      "line": 198,
+      "status": "skipped",
+      "reason": "needs the langchain-experimental package, not installed in the test environment"
+    },
+    {
+      "line": 238,
+      "status": "skipped",
+      "reason": "needs OPENAI_API_KEY to create embeddings"
+    },
+    {
+      "line": 279,
+      "status": "skipped",
+      "reason": "needs OPENAI_API_KEY to call a chat model"
+    },
+    {
+      "line": 317,
+      "status": "skipped",
+      "reason": "snippet: uses source code held in your own variable"
+    },
+    {
+      "line": 340,
+      "status": "skipped",
+      "reason": "needs a real PDF named document.pdf"
+    },
+    {
+      "line": 471,
+      "status": "skipped",
+      "reason": "needs OPENAI_API_KEY to call an embedding model"
+    },
+    {
+      "line": 548,
+      "status": "skipped",
+      "reason": "snippet: uses a page loop variable defined elsewhere in your own loader"
+    }
+  ]
+}

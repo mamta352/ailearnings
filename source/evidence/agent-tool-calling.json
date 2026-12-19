@@ -1,0 +1,15 @@
+{
+  "slug": "agent-tool-calling",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {},
+  "stub": "evidence/stubs/agent-tool-calling.py",
+  "code_blocks": {
+    "total": 4,
+    "executed": 4,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

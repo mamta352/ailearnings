@@ -358,5 +358,5 @@ Add explicit instructions in the system prompt: "You are a customer support bot 
 ## What to Learn Next
 
 - **Deploy your chatbot** → [Deploying AI Applications](/blog/deploying-ai-applications/)
-- **RAG for documents** → [LangChain RAG Tutorial](/blog/langchain-rag-tutorial/)
+- **RAG for documents** → [RAG Tutorial: Build a RAG App](/blog/build-rag-app/)
 - **AI agent chatbot** → [AI Agent Fundamentals](/blog/ai-agent-fundamentals/)

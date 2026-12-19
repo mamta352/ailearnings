@@ -26,11 +26,11 @@ const BLOG_POSTS = [
   },
   {
     "slug": "prompt-engineering-techniques",
-    "title": "17 Prompt Engineering Techniques with Examples (2026)",
-    "description": "17 prompt engineering techniques with before-and-after examples: chain-of-thought, few-shot, structured output and self-critique. Includes Python code.",
+    "title": "17 Prompt Engineering Techniques with Python Code (2026)",
+    "description": "17 prompt engineering techniques with Python code: few-shot, chain-of-thought, JSON output, RAG grounding, plus a test set to check each prompt.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
-    "mins": 10
+    "mins": 14
   },
   {
     "slug": "rag-evaluation",
@@ -75,18 +75,10 @@ const BLOG_POSTS = [
   {
     "slug": "document-chunking-strategies",
     "title": "Text Chunking for RAG: Stop Losing Context in Splits (2026)",
-    "description": "Bad chunks ruin good retrieval. Compare fixed, semantic, and hierarchical chunking — with LangChain splitter benchmarks and chunk size test code.",
+    "description": "Bad chunks ruin good retrieval. Compare fixed, token, sentence, semantic and parent-child chunking, split Markdown by headers, and test chunk size.",
     "date": "2026-03-10",
     "date_display": "March 10, 2026",
-    "mins": 11
-  },
-  {
-    "slug": "prompt-engineering-guide",
-    "title": "Prompt Engineering: Production Results, Not Vague Output (2026)",
-    "description": "Still getting generic LLM responses? Fix prompt structure, system messages, and temperature.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 9
+    "mins": 14
   },
   {
     "slug": "rag-vs-finetuning",
@@ -234,11 +226,11 @@ const BLOG_POSTS = [
   },
   {
     "slug": "build-rag-app",
-    "title": "Build a RAG App: From PDF to Answer with Full Code (2026)",
-    "description": "RAG tutorials without working code waste time. This one ships — ingest PDFs, embed with OpenAI, store in ChromaDB, query with LCEL. Full pipeline, FastAPI backend, and retrieval tuning.",
+    "title": "RAG Tutorial: Build a RAG App with Full Code (2026)",
+    "description": "Build a RAG app step by step: ingest PDFs, embed with OpenAI, store in ChromaDB, answer with LCEL, add chat memory, a FastAPI API, and a retrieval test.",
     "date": "2026-03-13",
     "date_display": "March 13, 2026",
-    "mins": 10
+    "mins": 15
   },
   {
     "slug": "building-ai-chatbots",
@@ -252,14 +244,6 @@ const BLOG_POSTS = [
     "slug": "chain-of-thought-prompting",
     "title": "Chain-of-Thought Prompting: Fix LLM Logic Failures (2026)",
     "description": "LLM skipping steps on reasoning tasks? Chain-of-thought fixes that. Zero-shot CoT, few-shot CoT, and self-consistency — with before/after examples.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 9
-  },
-  {
-    "slug": "context-window-rag",
-    "title": "Context Window & RAG: Handle Long Docs Without Losing Info (2026)",
-    "description": "Long documents breaking your pipeline? Context window limits, chunk-and-retrieve patterns, and map-reduce summarization — fix information loss in RAG.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
     "mins": 9
@@ -282,11 +266,11 @@ const BLOG_POSTS = [
   },
   {
     "slug": "few-shot-prompting-explained",
-    "title": "Few-Shot Prompting: 3 Examples That Fix Bad LLM Output (2026)",
-    "description": "LLM ignoring your format? Add 3 examples and quality jumps. Learn few-shot prompt structure, example selection strategy, and anti-patterns to avoid.",
+    "title": "Few-Shot vs Zero-Shot Prompting: When Examples Help",
+    "description": "Few-shot prompting explained with Python code: how many examples to use, how to choose them, and how to test whether they beat zero-shot.",
     "date": "2026-03-13",
     "date_display": "March 13, 2026",
-    "mins": 7
+    "mins": 10
   },
   {
     "slug": "fine-tune-open-source-llm",
@@ -343,14 +327,6 @@ const BLOG_POSTS = [
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
     "mins": 9
-  },
-  {
-    "slug": "langchain-rag-tutorial",
-    "title": "LangChain RAG: Build Document Q&A That Stays Grounded (2026)",
-    "description": "RAG app hallucinating answers? Build one that stays grounded — load PDFs, split, embed with OpenAI, store in Chroma, query with RetrievalQA.",
-    "date": "2026-03-10",
-    "date_display": "March 10, 2026",
-    "mins": 10
   },
   {
     "slug": "langchain-tutorial-complete",
@@ -475,34 +451,10 @@ const BLOG_POSTS = [
   {
     "slug": "production-rag",
     "title": "Production RAG: Fix What Breaks After the Demo (2026)",
-    "description": "Your RAG demo works. Production will not. Fix it — chunking tuning, reranking, score thresholds, latency optimization.",
+    "description": "Take a RAG demo to production: a FastAPI service with caching and logging, incremental indexing, context budgets, fallbacks, and monitoring.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
-    "mins": 10
-  },
-  {
-    "slug": "prompt-engineering-best-practices",
-    "title": "Prompt Engineering: 10 Rules That Cut Bad Output in Half (2026)",
-    "description": "Half your bad LLM outputs come from 10 fixable mistakes. Clear instructions, few-shot examples, output format control, and testing — rules that work.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 9
-  },
-  {
-    "slug": "prompt-engineering-examples",
-    "title": "Prompt Templates: 20 Copy-Paste Patterns That Work (2026)",
-    "description": "Stop writing prompts from scratch. 20 tested templates for extraction, classification, summarization, and code generation.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 10
-  },
-  {
-    "slug": "prompt-engineering-mistakes",
-    "title": "Prompt Engineering Mistakes: 12 Errors Killing Your Output (2026)",
-    "description": "These 12 mistakes are why your LLM gives garbage. Vague instructions, missing context, wrong temperature, role abuse — each one fixed with examples.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 10
+    "mins": 11
   },
   {
     "slug": "prompt-injection",
@@ -523,26 +475,10 @@ const BLOG_POSTS = [
   {
     "slug": "rag-architecture-guide",
     "title": "RAG Architecture: Design Pipelines That Stay Grounded (2026)",
-    "description": "Most RAG architectures hallucinate at scale. Design one that does not — chunking, embedding selection, vector store setup.",
+    "description": "Design a RAG pipeline that stays grounded: architecture variants, query rewriting, reranking, context compression, ordering, and evaluation, with code.",
     "date": "2026-03-15",
     "date_display": "March 15, 2026",
-    "mins": 12
-  },
-  {
-    "slug": "rag-chatbot",
-    "title": "RAG Chatbot: Build a Doc Q&A Bot with Full Memory (2026)",
-    "description": "Stateless RAG breaks on follow-up questions. Build a conversational RAG chatbot with query rewriting, sliding-window memory, streaming, FastAPI backend, and Redis session store.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 10
-  },
-  {
-    "slug": "rag-chunking-strategies",
-    "title": "RAG Chunking: Why Your Retrieval Fails and How to Fix It (2026)",
-    "description": "Poor retrieval? It's your chunks. Compare fixed, semantic, and recursive chunking with LangChain — includes overlap tuning and test methodology.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 10
+    "mins": 16
   },
   {
     "slug": "rag-explained",
@@ -551,30 +487,6 @@ const BLOG_POSTS = [
     "date": "2026-03-13",
     "date_display": "March 13, 2026",
     "mins": 7
-  },
-  {
-    "slug": "rag-system-architecture",
-    "title": "RAG System Architecture: From Prototype to Production (2026)",
-    "description": "Prototype RAG != production RAG. Design the full system — ingestion pipeline, vector store, retrieval layer, reranking, and observability.",
-    "date": "2026-03-10",
-    "date_display": "March 10, 2026",
-    "mins": 7
-  },
-  {
-    "slug": "rag-tutorial-step-by-step",
-    "title": "RAG Tutorial: Build a Working Pipeline from Zero (2026)",
-    "description": "RAG tutorials that skip steps leave you stuck. This one works — embed documents, store in ChromaDB, retrieve chunks, and generate grounded answers.",
-    "date": "2026-03-09",
-    "date_display": "March 9, 2026",
-    "mins": 7
-  },
-  {
-    "slug": "rag-tutorial",
-    "title": "RAG Tutorial Hub: Everything to Build Retrieval Pipelines (2026)",
-    "description": "Do not piece together RAG from 10 different tutorials. Architecture, chunking, embedding, evaluation, and production.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 9
   },
   {
     "slug": "system-prompts-guide",
@@ -671,14 +583,6 @@ const BLOG_POSTS = [
     "date": "2026-03-10",
     "date_display": "March 10, 2026",
     "mins": 7
-  },
-  {
-    "slug": "few-shot-vs-zero-shot",
-    "title": "Few-Shot vs Zero-Shot: When Examples Help (and Hurt) (2026)",
-    "description": "Adding examples to every prompt? Sometimes they hurt. Compare zero-shot and few-shot on classification, extraction, and reasoning — with benchmarks.",
-    "date": "2026-03-15",
-    "date_display": "March 15, 2026",
-    "mins": 9
   },
   {
     "slug": "finetuning-datasets",
@@ -1011,14 +915,6 @@ const ROADMAP_GUIDES = [
     "mins": 4
   },
   {
-    "slug": "production-rag-best-practices",
-    "title": "Production RAG: Fix the Failures That Kill User Trust (2026)",
-    "description": "RAG failing silently in production? Reranking, score thresholds, chunk tuning, logging, and RAGAS eval automation.",
-    "date": "2026-03-10",
-    "date_display": "March 10, 2026",
-    "mins": 5
-  },
-  {
     "slug": "python-for-ai-complete-guide",
     "title": "Python for AI: Master the Skills Employers Actually Want (2026)",
     "description": "Studying the wrong Python skills? Focus on NumPy, PyTorch, async patterns, OpenAI SDK, and HuggingFace — with exercises you can run today.",
@@ -1232,11 +1128,11 @@ const PROJECT_LIST = [
 const PATH_LIST = [
   {
     "slug": "ai-engineer",
-    "title": "AI Engineer Path: From Developer to Hired in 16 Weeks (2026)",
-    "description": "Random tutorials will not get you hired. This structured 16-week curriculum covers LLMs, RAG, fine-tuning, agents.",
-    "timeline": "6–12 months",
-    "salary": "$130k–$220k",
-    "demand": "Very High"
+    "title": "AI Engineer Learning Path: 6 Free Modules (2026)",
+    "description": "A free path for developers: LLM basics, RAG, agents, harness engineering and multi-agent systems, with reference posts and projects.",
+    "timeline": "6 modules",
+    "salary": "",
+    "demand": ""
   },
   {
     "slug": "ai-product-engineer",

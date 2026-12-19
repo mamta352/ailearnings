@@ -1,0 +1,22 @@
+{
+  "slug": "rag-architecture-guide",
+  "verified_on": "2026-12-08",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "langchain-chroma": "1.2.0",
+    "langchain-classic": "1.1.0",
+    "langchain-community": "0.4.2",
+    "langchain-core": "1.9.2",
+    "langchain-openai": "1.8.8",
+    "langchain-text-splitters": "1.2.0"
+  },
+  "stub": "evidence/stubs/rag-architecture-guide.py",
+  "code_blocks": {
+    "total": 7,
+    "executed": 7,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

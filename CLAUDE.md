@@ -141,17 +141,28 @@ Blog posts are being improved systematically by topic phase. When working on any
 
 **Priority order within each phase:** process pages by GSC impressions DESC. High-impression pages first, zero-impression pages last.
 
-**Phase plan (10 topic phases):**
+**Phase plan (11 topic phases; work order 1 → 2 → 11 → 3 … 10):**
 - Phase 1: RAG (15 posts) — `build-rag-app` ✓ done
+  - New posts: query rewriting, metadata filtering and access control in retrieval, retrieval metrics (recall@k, MRR)
 - Phase 2: AI Agents (14 posts)
+  - New posts: workflows vs. agents (stop conditions, budgets), agentic RAG (retrieval as a tool), tool-calling evals (selection and argument accuracy, prompt regression tests), A2A protocol, long-running agents (progress files, checkpoints, verification loops), multi-agent patterns (subagents and context isolation, agents-as-tools vs. handoffs, orchestrator-worker, maker-checker)
 - Phase 3: Prompt Engineering (13 posts)
+  - New post: prompt optimization with DSPy and GEPA
 - Phase 4: Fine-tuning & Training (13 posts)
+  - New post: how an LLM is trained end to end (web data → pre-training → SFT → RL)
 - Phase 5: LLMs & Models (12 posts)
+  - New posts: reasoning models and test-time compute (thinking budgets, parallel vs. sequential), mixture of experts and long context, open-weight model case studies (Qwen, DeepSeek)
 - Phase 6: APIs & SDKs (12 posts)
 - Phase 7: Vector DBs & Embeddings (13 posts)
 - Phase 8: Local LLMs & Ollama (4 posts)
 - Phase 9: ML Fundamentals (9 posts)
 - Phase 10: Production & Apps (6 posts)
+  - New posts: CI/CD with eval gates, agent trace grading and failure attribution
+- Phase 11: Harness & Context Engineering (new, 0 existing posts)
+  - New posts: build an MCP server, Agent Skills (SKILL.md, skills vs. tools vs. subagents), agent = LLM + harness (Claude Code and Codex as reference designs), context engineering (context rot, compaction, trimming tool results), prompt caching, semantic caching and model routing, prompt injection and the lethal trifecta (sandboxes, permission checks), agent memory across sessions (staleness, cleanup, when memory hurts), harness evals (score, cost, latency per change)
+  - New projects: Claude Code-style coding agent with project memory; LLM token playground (logits and sampling with GPT-2)
+
+New posts within a phase come after updates to existing posts and have no GSC data, so order them by expected search demand.
 
 After updating any blog post markdown: run `npm run generate:blog` from `source/`, then `npm run deploy`.
 

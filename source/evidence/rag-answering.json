@@ -1,0 +1,24 @@
+{
+  "slug": "rag-answering",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {
+    "langchain-core": "1.9.4",
+    "langchain-openai": "1.8.9"
+  },
+  "stub": "evidence/stubs/rag-answering.py",
+  "code_blocks": {
+    "total": 2,
+    "executed": 1,
+    "skipped": 1,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": [
+    {
+      "line": 56,
+      "status": "skipped",
+      "reason": "the fake model used for verification replies with a fixed line, so it cannot show this behaviour"
+    }
+  ]
+}

@@ -155,7 +155,7 @@ Build complete, shippable AI features.
 Knowledge-intensive AI features require great retrieval.
 
 **Learn:**
-- [RAG System Architecture](/blog/rag-system-architecture/) — complete pipeline design
+- [RAG System Architecture](/blog/rag-architecture-guide/) — complete pipeline design
 - [Embeddings Explained](/blog/embeddings-explained/) — semantic search fundamentals
 - [Document Chunking Strategies](/blog/document-chunking-strategies/) — retrieval quality
 
@@ -173,7 +173,7 @@ Shipping is step one. Iteration is the real work.
 
 **Learn:**
 - [AI Agent Evaluation](/blog/roadmap-guides/ai-agent-evaluation/) — measuring output quality
-- [Production RAG Best Practices](/blog/roadmap-guides/production-rag-best-practices/) — improving retrieval quality
+- [Production RAG Best Practices](/blog/production-rag/) — improving retrieval quality
 - A/B testing methodology for AI features
 
 **Build:**

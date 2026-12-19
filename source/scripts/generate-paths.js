@@ -12,6 +12,7 @@ const fs   = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 const hljs = require('highlight.js');
+const { renderCourse, courseSchema, faqSchema } = require('./lib/course');
 
 const LANG_META = {
   python: { label: 'Python', dot: '#3b82f6' }, py: { label: 'Python', dot: '#3b82f6' },
@@ -61,6 +62,25 @@ marked.use({
 
 const ROOT          = path.resolve(__dirname, '../..');
 const PATHS_DIR     = path.join(__dirname, '../paths');
+const EVIDENCE_DIR  = path.join(__dirname, '../evidence');
+
+function parseCourse(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (err) { throw new Error(`${path.basename(file)} is not valid JSON: ${err.message}`); }
+}
+
+function parseOrder(value, slug) {
+  if (value === undefined) return undefined;
+  const n = Number(value);
+  if (!Number.isFinite(n)) throw new Error(`path "${slug}": order must be a number, got "${value}"`);
+  return n;
+}
+
+function courseSchemas(course, canonical) {
+  return [courseSchema(course, canonical), faqSchema(course)]
+    .map(obj => `\n  <script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n  </script>`)
+    .join('');
+}
 const TEMPLATES_DIR = path.join(__dirname, '../templates');
 const OUT_DIR       = path.join(ROOT, 'paths');
 const CSS_FILE      = path.join(ROOT, 'dist/app.css');
@@ -121,7 +141,9 @@ function main() {
     const demand      = meta.demand || '';
     const canonical   = `https://ailearnings.in/paths/${slug}/`;
     const date        = '2026-03-10';
-    const htmlContent = marked.parse(content);
+    const courseFile  = path.join(PATHS_DIR, `${slug}.course.json`);
+    const course      = fs.existsSync(courseFile) ? parseCourse(courseFile) : null;
+    const htmlContent = (course ? renderCourse(course, { evidenceDir: EVIDENCE_DIR, pathSlug: slug }) : '') + marked.parse(content);
 
     const articleSchema = JSON.stringify({
       '@context': 'https://schema.org',
@@ -151,12 +173,12 @@ function main() {
       .replace(/\{\{TITLE_SHORT\}\}/g,     esc(title.length > 50 ? title.slice(0, 47) + '…' : title))
       .replace(/\{\{DESCRIPTION\}\}/g,     esc(description))
       .replace(/\{\{CANONICAL\}\}/g,       canonical)
-      .replace(/\{\{TIMELINE\}\}/g,        esc(timeline))
-      .replace(/\{\{SALARY\}\}/g,          esc(salary))
-      .replace(/\{\{CONTENT\}\}/g,         htmlContent)
+      .replace(/\{\{TIMELINE_BADGE\}\}/g,  timeline ? `<span style="background:rgba(16,185,129,0.1);color:#34d399;font-size:0.7rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:9999px;">${esc(timeline)}</span>` : '')
+      .replace(/\{\{SALARY_BADGE\}\}/g,    salary ? `<span style="background:rgba(245,158,11,0.1);color:#fbbf24;font-size:0.7rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:9999px;">${esc(salary)}</span>` : '')
+      .replace(/\{\{CONTENT\}\}/g,         () => htmlContent)
       .replace(/\{\{INLINE_CSS\}\}/g,      inlineCss)
       .replace(/\{\{ARTICLE_SCHEMA\}\}/g,  articleSchema)
-      .replace(/\{\{BREADCRUMB_SCHEMA\}\}/, breadcrumbSchema);
+      .replace(/\{\{BREADCRUMB_SCHEMA\}\}/, () => breadcrumbSchema + (course ? courseSchemas(course, canonical) : ''));
 
     html = html.replace(
       /(<link[^>]*fonts\.bunny\.net[^>]*)\bmedia="all"([^>]*>)/,
@@ -171,12 +193,13 @@ function main() {
     const kb = Math.round(Buffer.byteLength(html, 'utf8') / 1024);
     console.log(`   ✓ Wrote paths/${slug}/index.html (${kb} KB)`);
 
-    pathsMeta.push({ slug, title, description, timeline, salary, demand });
+    pathsMeta.push({ slug, title, description, timeline, salary, demand, order: parseOrder(meta.order, slug) });
   }
 
   // Demand order for sorting
   const demandOrder = { 'Very High': 0, 'High': 1, 'Moderate': 2 };
-  pathsMeta.sort((a, b) => (demandOrder[a.demand] ?? 9) - (demandOrder[b.demand] ?? 9));
+  const rank = p => p.order ?? (demandOrder[p.demand] ?? 9);
+  pathsMeta.sort((a, b) => rank(a) - rank(b));
 
   const demandColors = {
     'Very High': 'color:#34d399;background:rgba(16,185,129,0.1)',

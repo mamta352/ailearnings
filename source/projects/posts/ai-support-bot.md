@@ -278,5 +278,5 @@ streamlit run app.py
 
 ## What to Learn Next
 
-- **RAG architecture** → [RAG System Architecture](/blog/rag-system-architecture/)
+- **RAG architecture** → [RAG System Architecture](/blog/rag-architecture-guide/)
 - **Deploying AI apps** → [Deploying AI Applications](/blog/deploying-ai-applications/)

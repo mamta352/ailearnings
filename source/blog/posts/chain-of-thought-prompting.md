@@ -335,8 +335,6 @@ The technique is identical — add the trigger phrase to the prompt. Claude mode
 
 ## What to Learn Next
 
-- [Prompt Engineering Guide for AI Developers](/blog/prompt-engineering-guide/)
+- [Prompt Engineering Guide for AI Developers](/blog/prompt-engineering-techniques/)
 - [Advanced Prompt Engineering Techniques](/blog/advanced-prompt-engineering/)
-- [Few-Shot vs Zero-Shot Prompting Explained](/blog/few-shot-vs-zero-shot/)
-- [Prompt Engineering Techniques: 17 Patterns That Fix Bad LLM Output](/blog/prompt-engineering-techniques/)
-- [Few-Shot Prompting Explained with Examples](/blog/few-shot-prompting-explained/)
+- [Few-Shot vs Zero-Shot Prompting Explained](/blog/few-shot-prompting-explained/)

@@ -1,0 +1,15 @@
+{
+  "/blog/rag-tutorial/": "/blog/build-rag-app/",
+  "/blog/rag-tutorial-step-by-step/": "/blog/build-rag-app/",
+  "/blog/langchain-rag-tutorial/": "/blog/build-rag-app/",
+  "/blog/rag-chatbot/": "/blog/build-rag-app/",
+  "/blog/context-window-rag/": "/blog/rag-architecture-guide/",
+  "/blog/rag-system-architecture/": "/blog/rag-architecture-guide/",
+  "/blog/roadmap-guides/production-rag-best-practices/": "/blog/production-rag/",
+  "/blog/rag-chunking-strategies/": "/blog/document-chunking-strategies/",
+  "/blog/prompt-engineering-guide/": "/blog/prompt-engineering-techniques/",
+  "/blog/prompt-engineering-best-practices/": "/blog/prompt-engineering-techniques/",
+  "/blog/prompt-engineering-examples/": "/blog/prompt-engineering-techniques/",
+  "/blog/prompt-engineering-mistakes/": "/blog/prompt-engineering-techniques/",
+  "/blog/few-shot-vs-zero-shot/": "/blog/few-shot-prompting-explained/"
+}

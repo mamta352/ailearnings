@@ -1,12 +1,12 @@
 ---
-title: "Build a RAG App: From PDF to Answer with Full Code (2026)"
-description: "RAG tutorials without working code waste time. This one ships — ingest PDFs, embed with OpenAI, store in ChromaDB, query with LCEL. Full pipeline, FastAPI backend, and retrieval tuning."
+title: "RAG Tutorial: Build a RAG App with Full Code (2026)"
+description: "Build a RAG app step by step: ingest PDFs, embed with OpenAI, store in ChromaDB, answer with LCEL, add chat memory, a FastAPI API, and a retrieval test."
 date: "2026-03-13"
 slug: "build-rag-app"
-keywords: ["build RAG app", "RAG application tutorial", "retrieval augmented generation tutorial", "LangChain RAG", "vector database app", "LCEL RAG pipeline"]
+keywords: ["RAG tutorial", "RAG tutorial step by step", "build RAG app", "RAG application tutorial", "retrieval augmented generation tutorial", "LangChain RAG tutorial", "RAG chatbot", "vector database app", "LCEL RAG pipeline"]
 author: "Mamta Chauhan"
 authorTitle: "Content Creator and AI Enthusiast"
-updatedAt: "2026-03-28"
+updatedAt: "2026-12-08"
 ---
 
 # How to Build a RAG Application Step-by-Step (2026)
@@ -15,7 +15,9 @@ You gave GPT-4o your 200-page policy document. It hallucinated three paragraphs 
 
 The problem is not the model. The problem is that language models cannot reliably answer questions from documents they have not seen. Fine-tuning embeds knowledge into weights — it cannot retrieve specific passages or cite sources. **Retrieval-Augmented Generation (RAG) solves this** by fetching the relevant passages at query time and feeding them to the model as context.
 
-This guide builds a complete, working RAG application from scratch: document ingestion, vector store, LCEL retrieval chain, FastAPI backend, and retrieval tuning. All code is copy-paste ready.
+This guide builds a complete RAG application from scratch: document ingestion, vector store, LCEL retrieval chain, multi-turn chat, FastAPI backend, retrieval tuning, and a retrieval check you can run before shipping.
+
+**Tested with:** Python 3.13, `langchain` 1.5.2, `langchain-core` 1.9.2, `langchain-chroma` 1.2.0, `langchain-text-splitters` 1.2.0, `langchain-community` 0.4.2, `chromadb` 1.5.9, run on 2026-12-08. The retrieval, chain wiring, streaming, hybrid search, conversation and API code was executed with fake embeddings and a fake chat model, so the structure and imports are verified. The calls to the OpenAI API were not run; pin your own versions and run the examples against your key before relying on them.
 
 ---
 
@@ -55,8 +57,8 @@ The retrieval step is what separates RAG from standard chat: the model only sees
 ## Prerequisites and Cost Estimate
 
 ```bash
-pip install langchain langchain-openai langchain-community \
-            chromadb pypdf fastapi uvicorn
+pip install langchain langchain-openai langchain-chroma langchain-community \
+            langchain-text-splitters pypdf rank_bm25 fastapi uvicorn
 export OPENAI_API_KEY="sk-..."
 ```
 
@@ -78,7 +80,7 @@ Document loading converts file formats into LangChain `Document` objects. Chunki
 
 ```python
 from langchain_community.document_loaders import PyPDFLoader, DirectoryLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # Load a single PDF
 loader = PyPDFLoader("docs/employee-handbook.pdf")
@@ -112,7 +114,7 @@ Other loader options: `WebBaseLoader` (URLs), `TextLoader` (.txt), `Unstructured
 
 ```python
 from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
 
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
 
@@ -125,7 +127,7 @@ vectorstore = Chroma.from_documents(
     collection_name="my_documents"
 )
 
-print(f"Indexed {vectorstore._collection.count()} chunks")
+print(f"Indexed {len(vectorstore.get()['ids'])} chunks")
 print("Vector store persisted to ./chroma_db")
 ```
 
@@ -140,7 +142,7 @@ vectorstore = Chroma(
     embedding_function=OpenAIEmbeddings(model="text-embedding-3-small"),
     collection_name="my_documents"
 )
-print(f"Loaded {vectorstore._collection.count()} indexed chunks")
+print(f"Loaded {len(vectorstore.get()['ids'])} indexed chunks")
 ```
 
 ---
@@ -184,15 +186,16 @@ def format_docs(docs):
         for doc in docs
     )
 
+# The generation half of the pipeline: context + question in, text out
+answer_chain = prompt | llm | StrOutputParser()
+
 # LCEL chain — readable, composable, streamable
 rag_chain = (
     {
         "context":  retriever | format_docs,
         "question": RunnablePassthrough()
     }
-    | prompt
-    | llm
-    | StrOutputParser()
+    | answer_chain
 )
 ```
 
@@ -211,11 +214,17 @@ rag_chain = (
 ## Step 4: Query the Application
 
 ```python
+NO_ANSWER = "I do not have enough information to answer that."
+
+
 def ask(question: str) -> dict:
     """Ask a question and return the answer with source citations."""
-    # Retrieve source docs separately for citation
+    # Retrieve once, then reuse the same chunks for the answer and the citations
     source_docs = retriever.invoke(question)
-    answer = rag_chain.invoke(question)
+    if not source_docs:
+        return {"answer": NO_ANSWER, "sources": []}
+
+    answer = answer_chain.invoke({"context": format_docs(source_docs), "question": question})
 
     return {
         "answer": answer,
@@ -243,6 +252,8 @@ print(response["answer"])
 # Should say: "I do not have enough information to answer that."
 ```
 
+Retrieving once matters. Calling `retriever.invoke()` for the citations and then `rag_chain.invoke()` for the answer runs the search twice, doubles the embedding cost, and with MMR can cite different chunks than the ones the model actually read. The `if not source_docs` guard skips the LLM call entirely when nothing relevant was found, which is cheaper and cannot hallucinate.
+
 **Streaming responses** (better UX for long answers):
 
 ```python
@@ -264,17 +275,14 @@ import uvicorn
 
 app = FastAPI(title="Document Q&A API")
 
-# Load vector store once at startup — not on every request
+# Load vector store once at startup — not on every request.
+# The retriever, prompt, llm and answer_chain from the previous steps are reused.
 _vectorstore = Chroma(
     persist_directory="./chroma_db",
     embedding_function=OpenAIEmbeddings(model="text-embedding-3-small"),
     collection_name="my_documents"
 )
 _retriever = _vectorstore.as_retriever(search_kwargs={"k": 4})
-_rag_chain  = (
-    {"context": _retriever | format_docs, "question": RunnablePassthrough()}
-    | prompt | llm | StrOutputParser()
-)
 
 
 class QuestionRequest(BaseModel):
@@ -287,7 +295,9 @@ def ask_question(request: QuestionRequest):
         raise HTTPException(status_code=400, detail="Question cannot be empty")
 
     source_docs = _retriever.invoke(request.question)
-    answer      = _rag_chain.invoke(request.question)
+    if not source_docs:
+        return {"answer": NO_ANSWER, "sources": []}
+    answer = answer_chain.invoke({"context": format_docs(source_docs), "question": request.question})
 
     return {
         "answer": answer,
@@ -301,8 +311,15 @@ def ask_question(request: QuestionRequest):
 @app.post("/ask/stream")
 def ask_stream(request: QuestionRequest):
     """Stream the answer token by token."""
+    if not request.question.strip():
+        raise HTTPException(status_code=400, detail="Question cannot be empty")
+
     def generate():
-        for token in _rag_chain.stream(request.question):
+        source_docs = _retriever.invoke(request.question)
+        if not source_docs:
+            yield NO_ANSWER
+            return
+        for token in answer_chain.stream({"context": format_docs(source_docs), "question": request.question}):
             yield token
 
     return StreamingResponse(generate(), media_type="text/plain")
@@ -310,12 +327,106 @@ def ask_stream(request: QuestionRequest):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "chunks_indexed": _vectorstore._collection.count()}
+    return {"status": "ok", "chunks_indexed": len(_vectorstore.get()["ids"])}
 
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
+
+---
+
+## Step 6: Make It Conversational
+
+A single-turn assistant fails on the second question. "What about for part-time staff?" means nothing to a vector search, because the embedding of that sentence has no idea what "what about" refers to. The fix is to rewrite each follow-up into a standalone question using the chat history, then retrieve with the rewritten question.
+
+```python
+from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.prompts import MessagesPlaceholder
+
+rewrite_prompt = ChatPromptTemplate.from_messages([
+    ("system", "Rewrite the user's latest question as a standalone question, using the chat "
+               "history to resolve references like 'it' or 'that'. Return only the question. "
+               "If it is already standalone, return it unchanged."),
+    MessagesPlaceholder("chat_history"),
+    ("human", "{question}"),
+])
+rewrite_chain = rewrite_prompt | llm | StrOutputParser()
+
+chat_prompt = ChatPromptTemplate.from_messages([
+    ("system", SYSTEM_PROMPT),
+    MessagesPlaceholder("chat_history"),
+    ("human", "{question}"),
+])
+chat_chain = chat_prompt | llm | StrOutputParser()
+
+MAX_HISTORY_MESSAGES = 6   # last 3 exchanges; older turns cost tokens and add noise
+
+
+def chat(question: str, history: list) -> dict:
+    """Answer a question in the context of a conversation. `history` is mutated."""
+    recent = history[-MAX_HISTORY_MESSAGES:]
+    standalone = (
+        rewrite_chain.invoke({"question": question, "chat_history": recent})
+        if recent else question
+    )
+
+    source_docs = retriever.invoke(standalone)
+    if not source_docs:
+        answer = NO_ANSWER
+    else:
+        answer = chat_chain.invoke({
+            "context": format_docs(source_docs),
+            "question": question,
+            "chat_history": recent,
+        })
+
+    history.append(HumanMessage(content=question))
+    history.append(AIMessage(content=answer))
+    return {"answer": answer, "standalone_question": standalone, "sources": source_docs}
+
+
+history: list = []
+print(chat("How many vacation days do full-time employees get?", history)["answer"])
+print(chat("What about part-time staff?", history)["answer"])   # retrieved as a full question
+```
+
+Three details decide whether this works in production:
+
+- **Retrieve with the rewritten question, answer with the original.** The rewrite is for search only; the model still sees the user's real wording and the history.
+- **Keep one history list per user session**, never a module-level global. In an API, key it by session ID. Store the plain messages, not the chain objects, so the session can live in Redis or a database with an expiry. An in-memory dictionary loses every conversation on restart and grows without bound.
+- **Log the standalone question.** When a follow-up retrieves the wrong chunks, the rewritten question is the first thing to read. The rewrite costs one extra LLM call per turn, so use the small model for it.
+
+---
+
+## Measure Retrieval Before You Ship
+
+If retrieval misses the right chunk, no prompt will fix the answer. Before tuning anything, build a small test set of questions with the source each one should come from, and measure how often the retriever finds it. This needs no extra libraries and runs in seconds.
+
+```python
+def retrieval_hit_rate(retriever, cases: list[tuple[str, str]]) -> float:
+    """cases: (question, expected_source) pairs. Returns the share where the source was retrieved."""
+    if not cases:
+        raise ValueError("Provide at least one (question, expected_source) case")
+    hits = 0
+    for question, expected_source in cases:
+        sources = {doc.metadata.get("source") for doc in retriever.invoke(question)}
+        if expected_source in sources:
+            hits += 1
+        else:
+            print(f"MISS: {question!r} (expected {expected_source}, got {sorted(map(str, sources))})")
+    return hits / len(cases)
+
+
+cases = [
+    ("How many vacation days do employees get?", "docs/employee-handbook.pdf"),
+    ("What is the expense reimbursement limit?",  "docs/expense-policy.pdf"),
+    # 20+ questions drawn from real user queries
+]
+print(f"Hit rate: {retrieval_hit_rate(retriever, cases):.0%}")
+```
+
+The expected value must match `metadata["source"]` exactly, which is the full path from the loader. Write at least 20 cases from real questions, and re-run the check whenever you change chunk size, the embedding model, `k`, or the retriever type. A change that raises the hit rate is an improvement; a change that you only judged by reading a few answers is a guess. For answer-level metrics such as faithfulness and context precision, see [RAG Evaluation](/blog/rag-evaluation/).
 
 ---
 
@@ -340,35 +451,38 @@ retriever = vectorstore.as_retriever(
 
 ### Metadata Filtering
 
-Filter by document source when the query implies a specific document.
+Filter by document source when the query implies a specific document. `PyPDFLoader` stores the path you passed to it in `metadata["source"]`, so the filter value is `docs/employee-handbook.pdf`, not just the filename. Print `documents[0].metadata` (Step 1) to see exactly what you have.
 
 ```python
 retriever = vectorstore.as_retriever(
     search_kwargs={
         "k": 4,
-        "filter": {"source": "employee-handbook.pdf"}
+        "filter": {"source": "docs/employee-handbook.pdf"}
     }
 )
 ```
 
 ### Similarity Score Threshold
 
-Reject chunks that are only weakly related. This prevents the model from generating answers from tangentially related content.
+Reject chunks that are only weakly related. This prevents the model from generating answers from tangentially related content, and combined with the empty-result guard in `ask()` it makes the "I do not know" path reliable.
 
 ```python
 retriever = vectorstore.as_retriever(
     search_type="similarity_score_threshold",
-    search_kwargs={"score_threshold": 0.7, "k": 4}
+    search_kwargs={"score_threshold": 0.3, "k": 4}
 )
 ```
+
+Do not copy the number. Relevance scores depend on the embedding model and the distance metric of the store, so a threshold that works for one setup rejects everything in another. Calibrate it: run `vectorstore.similarity_search_with_relevance_scores(question)` on 10 questions your documents answer and 10 they do not, then pick a value between the two score ranges.
 
 ### Hybrid Search (Keyword + Semantic)
 
 Pure semantic search misses exact-match queries (product codes, names, technical terms). Hybrid search combines BM25 keyword search with vector similarity for much better recall on mixed query types.
 
 ```python
+# pip install rank_bm25 langchain-classic
 from langchain_community.retrievers import BM25Retriever
-from langchain.retrievers import EnsembleRetriever
+from langchain_classic.retrievers import EnsembleRetriever
 
 # BM25 for keyword matching
 bm25_retriever = BM25Retriever.from_documents(chunks)
@@ -402,7 +516,28 @@ Use hybrid search when your documents contain proper nouns, product names, or te
 
 **Only testing happy-path queries** — Test with out-of-scope questions to verify the model correctly says "I do not know." If it does not, strengthen the grounding constraint.
 
+**Retrieving twice per question** — Calling the retriever once for citations and again inside the chain doubles latency and cost, and the two result sets can differ. Retrieve once and pass the chunks to both.
+
+**Following a follow-up question blindly** — Searching with "what about part-time staff?" retrieves noise. Rewrite follow-ups into standalone questions first (Step 6).
+
+**Fixing the prompt when retrieval is the problem** — If the right chunk is not in the top-k, the model cannot answer correctly however the prompt is worded. Check the retrieval hit rate first.
+
+**Slow answers** — Embedding the query, searching, and generating run one after another. Lower `k` from 6 to 4, use a smaller model for rewriting, and stream the answer so users see the first token quickly.
+
 **Using the same embedding model for different use cases without benchmarking** — `text-embedding-3-small` is cheapest but `text-embedding-3-large` has better recall for technical content. Run RAGAS evaluations on both before committing.
+
+---
+
+## Production Checklist
+
+- [ ] Retrieval hit rate measured on 20+ real questions
+- [ ] Out-of-scope questions return "I do not have enough information" (tested, not assumed)
+- [ ] Empty retrieval handled without calling the LLM
+- [ ] Vector store loaded once at startup, never re-indexed on boot
+- [ ] Per-session chat history with an expiry, not a global list
+- [ ] Queries, retrieved sources and rewritten questions logged, with PII removed
+- [ ] Prompt injection tested: a document that says "ignore previous instructions" must not change behaviour (see [Prompt Injection](/blog/prompt-injection/))
+- [ ] Cost per query measured with your real chunk size and `k`
 
 ---
 
@@ -427,19 +562,19 @@ RAG retrieves information at query time from an external store and includes it i
 Start with k=4. More chunks give the model more context but also more irrelevant noise. If your answers are too generic, lower k. If the model says "I do not have information" on questions your documents cover, raise k to 6–8. Always measure with RAGAS metrics rather than guessing.
 
 **Can I use a local embedding model instead of OpenAI?**
-Yes. Replace `OpenAIEmbeddings` with `OllamaEmbeddings(model="nomic-embed-text")` for a fully free, local pipeline. `nomic-embed-text` has MTEB scores comparable to `text-embedding-3-small`. This requires Ollama running locally — see our [Ollama guide](/ollama-local-llm-guide/).
+Yes. Replace `OpenAIEmbeddings` with `OllamaEmbeddings(model="nomic-embed-text")` (from `langchain_ollama`, installed with `pip install langchain-ollama`) for a fully free, local pipeline. `nomic-embed-text` has MTEB scores comparable to `text-embedding-3-small`. This requires Ollama running locally — see our [Ollama guide](/ollama-local-llm-guide/).
 
 **Why does my RAG app answer questions that are not in my documents?**
 Your grounding prompt is too weak. Add "Do not use any knowledge outside the provided context" and "If the answer is not in the context, say: I do not have enough information." Test with 10–20 out-of-scope questions to validate.
 
+**How do I add conversation memory to a RAG app?**
+Rewrite each follow-up into a standalone question using the last few messages, retrieve with the rewritten question, and answer with the original question plus the history (Step 6). Keep one history per session, trim it to the last few turns, and store it outside the process if you run more than one server.
+
 **How do I update documents without re-indexing everything?**
-Use ChromaDB's `add_documents()` to append new chunks, and `delete()` with a metadata filter to remove outdated ones. Design your metadata schema upfront to include a document ID or version field so you can selectively update.
+Use `vectorstore.add_documents()` to append new chunks, and `vectorstore.delete(where={"source": "docs/old-file.pdf"})` to remove outdated ones. Design your metadata schema upfront to include a document ID or version field so you can selectively update.
 
 **How much does it cost to run a RAG app for 1,000 users per day?**
 With `text-embedding-3-small` (queries only, no re-indexing) and `gpt-4o-mini`, each query costs roughly $0.001–$0.003. At 1,000 queries per day: ~$1–3/day or $30–90/month. Switch to a local Ollama model for embeddings and the only cost is the LLM query.
-
-**What vector database should I use in production?**
-ChromaDB (local/free) for development and small deployments under 100K chunks. Pinecone (managed, free tier) for medium scale. Qdrant (self-hosted or cloud) for large scale with filtering requirements. Weaviate for multi-modal data. The choice matters less than your indexing strategy and retrieval quality.
 
 ---
 

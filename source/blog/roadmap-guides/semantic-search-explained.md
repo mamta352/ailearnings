@@ -344,6 +344,6 @@ class HybridSearchEngine:
 
 ## What to Learn Next
 
-- **RAG systems** → [RAG System Architecture](/blog/rag-system-architecture/)
+- **RAG systems** → [RAG System Architecture](/blog/rag-architecture-guide/)
 - **Vector databases deep dive** → [Vector Database Guide](/blog/vector-database-guide/)
 - **Build a search app** → [RAG Document Assistant](/projects/rag-document-assistant/)

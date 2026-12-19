@@ -103,6 +103,10 @@
     .author-avatar .av-letter { position: relative; font-size: 1.15rem; line-height: 1; z-index: 1; }
     .author-info { flex: 1; min-width: 0; }
     .author-name { font-weight: 600; font-size: 0.9rem; color: #f3f4f6; }
+    .author-name a { color: inherit; text-decoration: none; }
+    .author-name a:hover { text-decoration: underline; }
+    .author-note { font-size: 0.75rem; color: #9ca3af; margin-top: 0.3rem; line-height: 1.5; }
+    .author-note a { color: #818cf8; }
     .author-title { font-size: 0.78rem; color: #9ca3af; margin-top: 0.1rem; }
     .post-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.75rem; font-size: 0.78rem; color: #6b7280; margin-top: 0.4rem; }
     .post-meta-row .sep { color: #374151; }
@@ -120,7 +124,7 @@
   "author": {
     "@type": "Person",
     "name": "Mamta Chauhan",
-    "url": "https://ailearnings.in/"
+    "url": "https://ailearnings.in/about/"
   },
   "publisher": {
     "@type": "Organization",
@@ -263,8 +267,9 @@
         <div class="author-card">
           <div class="author-avatar"><span class="av-crown"><svg viewBox="0 0 20 14" fill="white" xmlns="http://www.w3.org/2000/svg"><polygon points="0,14 4,4 10,10 16,4 20,14"/><circle cx="4" cy="4" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="4" r="2"/></svg></span><span class="av-letter">M</span></div>
           <div class="author-info">
-            <div class="author-name">Mamta Chauhan</div>
+            <div class="author-name"><a href="/about/">Mamta Chauhan</a></div>
             <div class="author-title">Content Creator and AI Enthusiast</div>
+            <div class="author-note">Drafted with AI assistance. <a href="/about/#how">How we make lessons</a></div>
             <div class="post-meta-row">
               <span>Published <time datetime="2026-03-10">March 10, 2026</time></span>
               
@@ -638,7 +643,7 @@ messages = [{<span class="hljs-string">&quot;role&quot;</span>: <span class="hlj
       <div>
         <div class="bio-name">Mamta Chauhan</div>
         <div class="bio-title">Content Creator and AI Enthusiast</div>
-        <p class="bio-text">Mamta Chauhan is an AI enthusiast and content creator behind ailearnings.in. She writes practical guides on LLMs, RAG, and AI engineering to help developers navigate the fast-moving world of artificial intelligence. Passionate about bridging the gap between cutting-edge research and real-world application.</p>
+        <p class="bio-text">Mamta Chauhan writes and edits the lessons on ailearnings.in, a free learning site for developers who want to build with AI.</p>
       </div>
     </div>
 

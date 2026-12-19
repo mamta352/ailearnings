@@ -1,0 +1,15 @@
+{
+  "slug": "rag-retrieval",
+  "verified_on": "2026-12-14",
+  "runtime": "python 3.13.13",
+  "packages": {},
+  "stub": "evidence/stubs/rag-retrieval.py",
+  "code_blocks": {
+    "total": 3,
+    "executed": 3,
+    "skipped": 0,
+    "failed": 0
+  },
+  "failures": [],
+  "skipped": []
+}

@@ -228,5 +228,5 @@ Head specialization emerges from training, not from any architectural constraint
 - [Transformer Architecture Explained: Layers, Heads, and Training](/blog/transformer-architecture-explained/)
 - [How Large Language Models Work](/blog/how-llms-work/)
 - [LoRA Fine-Tuning Explained: Targeting Attention Weights](/blog/lora-fine-tuning-explained/)
-- [Prompt Engineering Guide: Structuring Context for Attention](/blog/prompt-engineering-guide/)
+- [Prompt Engineering Guide: Structuring Context for Attention](/blog/prompt-engineering-techniques/)
 - [RAG Explained: Retrieval and Context Window Management](/blog/rag-explained/)

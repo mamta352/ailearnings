@@ -1,7 +1,7 @@
 {
   "generated": "2026-03-26T18:29:55.015Z",
   "gsc_range": "2025-12-26 to 2026-03-26",
-  "total": 180,
+  "total": 181,
   "with_gsc": 27,
   "with_issues": 31,
   "pages": [
@@ -354,39 +354,6 @@
       "notes": "",
       "seo": {
         "intent": "problem-solving",
-        "hook": "fix",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/prompt-engineering-guide/",
-      "slug": "prompt-engineering-guide",
-      "type": "blog",
-      "source_file": "source/blog/posts/prompt-engineering-guide.md",
-      "title": "Prompt Engineering: Production Results, Not Vague Output (2026)",
-      "title_length": 63,
-      "description": "Still getting generic LLM responses? Fix prompt structure, system messages, and temperature.",
-      "desc_length": 92,
-      "keywords": "prompt engineering, prompt engineering guide, llm prompt design, system message prompting, production prompt engineering, prompt structure, temperature tuning llm, prompt patterns, how to prompt llm, prompt engineering 2026",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 59,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 12.1,
-      "top_queries": [
-        "0.3",
-        "giving the chatbot a vague prompt like write an email about a new product results in a generic, unusable output. this highlights which core principle of using generative ai? ai models are best at creative tasks. the quality of the output depends on the quality of the input. all ai models have a knowledge cut-off. ai tools are replacing the need for human creativity.",
-        "json prompt engineering",
-        "prompt engineering guide",
-        "you're running a prompt evaluation. after creating your dataset and feeding questions through claude, what's the next step? feed the responses through a grader to get scores write a completely new prompt ask users what they think publish your prompt immediately"
-      ],
-      "issues": [
-        "low_ctr"
-      ],
-      "notes": "",
-      "seo": {
-        "intent": "learning",
         "hook": "fix",
         "priority": "high"
       }
@@ -1487,31 +1454,6 @@
       }
     },
     {
-      "url": "https://ailearnings.in/blog/context-window-rag/",
-      "slug": "context-window-rag",
-      "type": "blog",
-      "source_file": "source/blog/posts/context-window-rag.md",
-      "title": "Context Window & RAG: Handle Long Docs Without Losing Info (2026)",
-      "title_length": 65,
-      "description": "Long documents breaking your pipeline? Context window limits, chunk-and-retrieve patterns, and map-reduce summarization — fix information loss in RAG.",
-      "desc_length": 150,
-      "keywords": "context window rag, long document rag, rag context limits, map reduce summarization, chunk and retrieve, llm context window, rag long documents, context overflow llm, handle long docs rag, rag summarization pattern",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "problem-solving",
-        "hook": "fix",
-        "priority": "high"
-      }
-    },
-    {
       "url": "https://ailearnings.in/blog/deploying-ai-applications/",
       "slug": "deploying-ai-applications",
       "type": "blog",
@@ -1659,31 +1601,6 @@
         "intent": "problem-solving",
         "hook": "fix",
         "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/few-shot-vs-zero-shot/",
-      "slug": "few-shot-vs-zero-shot",
-      "type": "blog",
-      "source_file": "source/blog/posts/few-shot-vs-zero-shot.md",
-      "title": "Few-Shot vs Zero-Shot: When Examples Help (and Hurt) (2026)",
-      "title_length": 59,
-      "description": "Adding examples to every prompt? Sometimes they hurt. Compare zero-shot and few-shot on classification, extraction, and reasoning — with benchmarks.",
-      "desc_length": 148,
-      "keywords": "few shot vs zero shot, when to use few shot, zero shot prompting, few shot prompting, few shot classification, zero shot extraction, prompting mode comparison, llm prompting benchmarks, prompt examples vs none, few shot reasoning",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "comparison",
-        "hook": "compare",
-        "priority": "medium"
       }
     },
     {
@@ -1948,31 +1865,6 @@
       "keywords": "langchain agents, langchain tool use, lcel agents, langchain agent tutorial, langchain web search, langchain code execution, langchain database agent, agent error handling, langchain custom tools, build langchain agent",
       "date": "2026-03-15",
       "level": "intermediate",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "build",
-        "hook": "build",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/langchain-rag-tutorial/",
-      "slug": "langchain-rag-tutorial",
-      "type": "blog",
-      "source_file": "source/blog/posts/langchain-rag-tutorial.md",
-      "title": "LangChain RAG: Build Document Q&A That Stays Grounded (2026)",
-      "title_length": 60,
-      "description": "RAG app hallucinating answers? Build one that stays grounded — load PDFs, split, embed with OpenAI, store in Chroma, query with RetrievalQA.",
-      "desc_length": 140,
-      "keywords": "langchain rag tutorial, langchain document qa, retrievalqa langchain, chromadb langchain, langchain pdf rag, rag hallucination fix, langchain openai rag, document qa python, langchain rag code, grounded rag answers",
-      "date": "2026-03-10",
-      "level": "",
       "impressions": 0,
       "clicks": 0,
       "ctr_pct": 0,
@@ -2714,81 +2606,6 @@
       }
     },
     {
-      "url": "https://ailearnings.in/blog/prompt-engineering-best-practices/",
-      "slug": "prompt-engineering-best-practices",
-      "type": "blog",
-      "source_file": "source/blog/posts/prompt-engineering-best-practices.md",
-      "title": "Prompt Engineering: 10 Rules That Cut Bad Output in Half (2026)",
-      "title_length": 63,
-      "description": "Half your bad LLM outputs come from 10 fixable mistakes. Clear instructions, few-shot examples, output format control, and testing — rules that work.",
-      "desc_length": 149,
-      "keywords": "prompt engineering best practices, prompt engineering rules, fix bad llm output, prompt instructions, few shot examples, output format control, prompt testing, prompt engineering tips, llm output quality, prompt rules 2026",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "learning",
-        "hook": "fix",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/prompt-engineering-examples/",
-      "slug": "prompt-engineering-examples",
-      "type": "blog",
-      "source_file": "source/blog/posts/prompt-engineering-examples.md",
-      "title": "Prompt Templates: 20 Copy-Paste Patterns That Work (2026)",
-      "title_length": 57,
-      "description": "Stop writing prompts from scratch. 20 tested templates for extraction, classification, summarization, and code generation.",
-      "desc_length": 122,
-      "keywords": "prompt engineering examples, prompt templates, copy paste prompts, extraction prompt, classification prompt, summarization prompt, code generation prompt, prompt before after, prompt patterns, reusable prompts",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "reference",
-        "hook": "build",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/prompt-engineering-mistakes/",
-      "slug": "prompt-engineering-mistakes",
-      "type": "blog",
-      "source_file": "source/blog/posts/prompt-engineering-mistakes.md",
-      "title": "Prompt Engineering Mistakes: 12 Errors Killing Your Output (2026)",
-      "title_length": 65,
-      "description": "These 12 mistakes are why your LLM gives garbage. Vague instructions, missing context, wrong temperature, role abuse — each one fixed with examples.",
-      "desc_length": 148,
-      "keywords": "prompt engineering mistakes, prompt errors, llm output quality, vague prompts, wrong temperature, prompt role abuse, prompt debugging, prompt anti-patterns, fix prompt quality, common prompt mistakes",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "problem-solving",
-        "hook": "fix",
-        "priority": "high"
-      }
-    },
-    {
       "url": "https://ailearnings.in/blog/prompt-injection/",
       "slug": "prompt-injection",
       "type": "blog",
@@ -2914,56 +2731,6 @@
       }
     },
     {
-      "url": "https://ailearnings.in/blog/rag-chatbot/",
-      "slug": "rag-chatbot",
-      "type": "blog",
-      "source_file": "source/blog/posts/rag-chatbot.md",
-      "title": "RAG Chatbot: Build a Doc Q&A Bot with Full Memory (2026)",
-      "title_length": 56,
-      "description": "Stateless RAG breaks on follow-up questions. Build a conversational RAG chatbot with query rewriting, sliding-window memory, streaming, FastAPI backend, and Redis session store.",
-      "desc_length": 177,
-      "keywords": "rag chatbot, document qa bot, chromadb chatbot, langchain conversational memory, rag chat python, document chatbot, pdf chatbot, rag conversation memory, build rag chatbot, chatbot source citations",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "build",
-        "hook": "build",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/rag-chunking-strategies/",
-      "slug": "rag-chunking-strategies",
-      "type": "blog",
-      "source_file": "source/blog/posts/rag-chunking-strategies.md",
-      "title": "RAG Chunking: Why Your Retrieval Fails and How to Fix It (2026)",
-      "title_length": 63,
-      "description": "Poor retrieval? It's your chunks. Compare fixed, semantic, and recursive chunking with LangChain — includes overlap tuning and test methodology.",
-      "desc_length": 144,
-      "keywords": "rag chunking, rag chunking strategies, fix rag retrieval, langchain chunking, semantic chunking, recursive chunking, chunk overlap, chunking comparison, rag chunk optimization, chunking test methodology",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "problem-solving",
-        "hook": "fix",
-        "priority": "high"
-      }
-    },
-    {
       "url": "https://ailearnings.in/blog/rag-explained/",
       "slug": "rag-explained",
       "type": "blog",
@@ -2985,81 +2752,6 @@
       "seo": {
         "intent": "learning",
         "hook": "learn",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/rag-system-architecture/",
-      "slug": "rag-system-architecture",
-      "type": "blog",
-      "source_file": "source/blog/posts/rag-system-architecture.md",
-      "title": "RAG System Architecture: From Prototype to Production (2026)",
-      "title_length": 60,
-      "description": "Prototype RAG != production RAG. Design the full system — ingestion pipeline, vector store, retrieval layer, reranking, and observability.",
-      "desc_length": 138,
-      "keywords": "rag system architecture, production rag architecture, rag ingestion pipeline, rag reranking, rag observability, rag vector store architecture, rag system design, rag prototype to production, rag architecture diagrams, enterprise rag",
-      "date": "2026-03-10",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "learning",
-        "hook": "scale",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/rag-tutorial-step-by-step/",
-      "slug": "rag-tutorial-step-by-step",
-      "type": "blog",
-      "source_file": "source/blog/posts/rag-tutorial-step-by-step.md",
-      "title": "RAG Tutorial: Build a Working Pipeline from Zero (2026)",
-      "title_length": 55,
-      "description": "RAG tutorials that skip steps leave you stuck. This one works — embed documents, store in ChromaDB, retrieve chunks, and generate grounded answers.",
-      "desc_length": 147,
-      "keywords": "rag tutorial step by step, build rag pipeline, chromadb rag, rag from scratch, rag python tutorial, rag embed documents, rag retrieve chunks, rag grounded generation, rag working code, rag beginner tutorial",
-      "date": "2026-03-09",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "build",
-        "hook": "build",
-        "priority": "high"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/rag-tutorial/",
-      "slug": "rag-tutorial",
-      "type": "blog",
-      "source_file": "source/blog/posts/rag-tutorial.md",
-      "title": "RAG Tutorial Hub: Everything to Build Retrieval Pipelines (2026)",
-      "title_length": 64,
-      "description": "Do not piece together RAG from 10 different tutorials. Architecture, chunking, embedding, evaluation, and production.",
-      "desc_length": 117,
-      "keywords": "rag tutorial hub, rag learning resource, rag architecture tutorial, rag chunking tutorial, rag evaluation tutorial, rag production tutorial, complete rag learning, rag structured course, rag code examples, rag reference hub",
-      "date": "2026-03-15",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "reference",
-        "hook": "build",
         "priority": "high"
       }
     },
@@ -3261,31 +2953,6 @@
         "intent": "build",
         "hook": "build",
         "priority": "medium"
-      }
-    },
-    {
-      "url": "https://ailearnings.in/blog/roadmap-guides/production-rag-best-practices/",
-      "slug": "production-rag-best-practices",
-      "type": "roadmap-guide",
-      "source_file": "source/blog/roadmap-guides/production-rag-best-practices.md",
-      "title": "Production RAG: Fix the Failures That Kill User Trust (2026)",
-      "title_length": 60,
-      "description": "RAG failing silently in production? Reranking, score thresholds, chunk tuning, logging, and RAGAS eval automation.",
-      "desc_length": 114,
-      "keywords": "production rag best practices, rag failures, rag reranking, rag score thresholds, rag chunk tuning, ragas evaluation, rag logging, rag production monitoring, fix production rag, reliable rag pipeline",
-      "date": "2026-03-10",
-      "level": "",
-      "impressions": 0,
-      "clicks": 0,
-      "ctr_pct": 0,
-      "position": 0,
-      "top_queries": [],
-      "issues": [],
-      "notes": "",
-      "seo": {
-        "intent": "problem-solving",
-        "hook": "fix",
-        "priority": "high"
       }
     },
     {
@@ -4647,6 +4314,31 @@
       "keywords": "this week in ai, ai news for developers, mistral multimodal embed, glm-5.4 mistral cloud, molmo 3, ty 1.0 python type checker, granite docling v2, evaluate ai agents hugging face",
       "date": "2026-12-04",
       "level": "beginner",
+      "impressions": 0,
+      "clicks": 0,
+      "ctr_pct": 0,
+      "position": 0,
+      "top_queries": [],
+      "issues": [],
+      "notes": "agent draft 2026-12-04",
+      "seo": {
+        "intent": "learning",
+        "hook": "build",
+        "priority": "high"
+      }
+    },
+    {
+      "url": "https://ailearnings.in/blog/amazon-ergo-open-weights-llm-guide/",
+      "slug": "amazon-ergo-open-weights-llm-guide",
+      "type": "blog",
+      "source_file": "source/blog/posts/amazon-ergo-open-weights-llm-guide.md",
+      "title": "Amazon Ergo: Open-Weights Coding Model Guide (2026)",
+      "title_length": 51,
+      "description": "Amazon Ergo is a 1.1T open-weights MoE model for coding agents. Learn its specs, Bedrock pricing, Python code to call it, and where it falls short.",
+      "desc_length": 147,
+      "keywords": "amazon ergo, amazon ergo llm, amazon ergo bedrock, amazon ergo open weights, amazon ergo pricing, amazon ergo vs kimi, open weights coding model, mixture of experts llm",
+      "date": "2026-12-04",
+      "level": "intermediate",
       "impressions": 0,
       "clicks": 0,
       "ctr_pct": 0,

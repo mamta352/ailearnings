@@ -164,7 +164,7 @@ print(result[0]["generated_text"])
 **Learn:**
 - LLM evaluation frameworks: ELMO, HELM, BigBench, custom eval suites
 - [AI Agent Evaluation](/blog/roadmap-guides/ai-agent-evaluation/) — systematic quality measurement
-- [Production RAG Best Practices](/blog/roadmap-guides/production-rag-best-practices/) — retrieval-augmented production systems
+- [Production RAG Best Practices](/blog/production-rag/) — retrieval-augmented production systems
 
 **Build:**
 - Build an automated evaluation pipeline using LLM-as-judge

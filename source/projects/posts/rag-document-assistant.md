@@ -288,6 +288,6 @@ streamlit run app.py
 
 ## What to Learn Next
 
-- **RAG architecture** → [RAG System Architecture](/blog/rag-system-architecture/)
+- **RAG architecture** → [RAG System Architecture](/blog/rag-architecture-guide/)
 - **Vector databases** → [Vector Database Guide](/blog/vector-database-guide/)
 - **Chunking strategies** → [Document Chunking Strategies](/blog/document-chunking-strategies/)
